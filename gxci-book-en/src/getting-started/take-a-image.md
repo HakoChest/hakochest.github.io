@@ -1,4 +1,4 @@
-# Take a Image
+# Take an Image
 
 ## HAL Code Example
 

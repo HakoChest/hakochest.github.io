@@ -1,31 +1,31 @@
 # Usage Example: OsynicDownloader
 
-[osynic_downloader](https://github.com/osynicite/osynic_downloader) is an efficient osu! beatmap downloader tool based on [vielpork](https://github.com/islatri/vielpork), supporting two input formats and parallel downloading, designed for rhythm game players and beatmap managers.
+[osynic_downloader](https://github.com/Osynicite/osynic_downloader) is an osu! beatmapset downloader and TUI application based on [Vielpork](https://github.com/Islatri/vielpork). It supports two input formats and concurrent downloads.
 
 ![osynic_downloader.gif](https://s2.loli.net/2025/03/10/hasqOmgctyG4TWd.gif)
 
-Recommended to use with [osynic_serializer](https://github.com/osynicite/osynic_serializer) to achieve fast serialization of osu! beatmaps.
+It can be used with [osynic_serializer](https://github.com/Osynicite/osynic_serializer) to serialize osu! beatmap data.
 
 ![osynic_serializer.gif](https://s2.loli.net/2025/03/10/cwsgFnTEa76xiWQ.gif)
 
-## ✨ Features
+## Features
 
-- **Dual-mode input**: Supports native osu! beatmap set ID list and custom Osynic serialization generated format
-- **Multiple download sources**: Currently supports four download sources: OsuDirect, OsuApiV2, SayoApi, and ChimuApi
-- **Concurrency support**: Multi-threaded concurrent downloading acceleration (default 4 threads) (please note the concurrency limit of various osu! mirror site APIs! Use it properly!)
-- **Intelligent management**: Automatically create directory structure, custom save path
-- **Visual progress**: Real-time TUI progress display (supports terminal 256 colors)
-- **Error recovery**: State recovery mechanism ensures download integrity
+- **Two input formats**: osu! beatmapset ID lists and JSON produced by Osynic serialization.
+- **Download sources**: OsuDirect, OsuApiV2, SayoApi, and ChimuApi.
+- **Concurrency**: Four threads by default; respect each mirror's concurrency limits.
+- **Output path**: Automatically create directories and use `--output` to choose the destination.
+- **Terminal progress**: Show download progress in a TUI.
+- **Resume**: Rerun after an interruption to continue the download.
 
-## 📦 Installation
+## Installation
 
-### Precompiled version
+### Install from crates.io
 
 ```bash
 cargo install osynic_downloader
 ```
 
-### Source code compilation
+### Build from source
 
 ```bash
 git clone https://github.com/osynicite/osynic_downloader
@@ -33,7 +33,7 @@ cd osynic_downloader
 cargo build --release
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Basic usage
 
@@ -44,7 +44,7 @@ osynic-dl --beatmapsets json/sets.json -o ./osu_maps -c 8
 osynic-dl --osynic-songs json/songs.json --output ./music
 ```
 
-### Configuration file example
+### Input JSON examples
 
 **sets.json** (native mode):
 
@@ -75,7 +75,7 @@ osynic-dl --osynic-songs json/songs.json --output ./music
 ]
 ```
 
-## 📜 Command Line Options
+## Command Line Options
 
 | Option         | Short | Default     | Description                    |
 | -------------- | ----- | ----------- | ------------------------------ |
@@ -88,28 +88,18 @@ osynic-dl --osynic-songs json/songs.json --output ./music
 | --concurrency  | -c    | 4           | Download concurrency (1-16)    |
 | --help         | -h    | -           | Display help information        |
 
-## Supported osu! Download Sources
+## Download Sources
 
 1. **OsuDirect**: Official osu! beatmap download source (osu username and password required)
 2. **OsuApiV2**: osu!lazer beatmap download source (osu username and password required, Basic authentication)
 3. **SayoApi** (default): Sayobot beatmap download source (no login required)
 4. **ChimuApi**: Chimu.moe beatmap download source (no login required)
 
-## 📌 Notes
+## Notes
 
 1. Video download adaptation (no_video) is not yet implemented, and related options will be ignored
 2. Download file naming follows the `{{filename}}` naming rule
 3. Interrupting the download process with `Ctrl+C` and then rerunning will resume the download
-4. It is recommended to use a stable network connection for the best experience
+## License
 
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these guidelines:
-
-- Follow the official Rust coding style
-- Add test cases for new features
-- Run `cargo fmt` and `cargo clippy` before submitting
-
-## 📜 License
-
-This project is open-sourced under the [MIT License](LICENSE). Please respect the original author's copyright. When using osu! related resources, please follow the [osu! community guidelines](https://osu.ppy.sh/wiki/zh/Legal).
+osynic_downloader is licensed under the [MIT License](https://github.com/Osynicite/osynic_downloader/blob/master/LICENSE). When using osu! resources, follow the [osu! community guidelines](https://osu.ppy.sh/wiki/zh/Legal).

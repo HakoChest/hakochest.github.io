@@ -12,8 +12,5 @@
   - [Built-in UrlResolver](./custom-resolver/url-resolver.md)
   - [OsuBeatmapResolver](./custom-resolver/osu-beatmap-resolver.md)
 - [Change Log](./change-log.md)
-- [Roadmap](./roadmap.md)
 - [Appendix](./appendix.md)
 - [Troubleshooting](./troubleshooting.md)
-- [Ending](./ending.md)
-- [Reference](./reference.md)
