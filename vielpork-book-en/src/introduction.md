@@ -1,12 +1,12 @@
 # Introduction
 
-**Vielpork** is a Rust-powered HTTP downloader designed for performance and extensibility. It offers:
+Vielpork is a multi-threaded HTTP downloader written in Rust. It provides configurable reporters and resource resolution strategies.
 
-- 🚀 Multi-threaded downloads for maximum speed
-- 📊 Multiple built-in reporters to adapt to most scenarios
-- 📦 Rich path policy options and template naming support
-- 🔧 Customizable resource resolution strategies for different download scenarios
-- ⏯️ Support for pausing/resuming both global and individual tasks
+- Multi-threaded downloads
+- Multiple built-in reporters for different integration scenarios
+- Path policies and template-based file naming
+- Customizable resource resolution strategies
+- Pausing and resuming globally or per task
 
 ```mermaid
 stateDiagram-v2
@@ -39,13 +39,13 @@ stateDiagram-v2
 
 ## Core Capabilities
 
-- **Multi-threaded Architecture**: Leverage Rust's async runtime for concurrent chunk downloads
-- **Extensible Reporting**:
+- **Multi-threaded downloads**: Use Rust's async runtime to download chunks concurrently
+- **Reporting**:
   - Built-in reporters: TUI progress bar, CLI broadcast mpsc channel
   - Custom reporter implementation via trait
-- **Smart Resolution**:
+- **Resource resolution**:
   - Custom resolution logic through Resolver trait
-- **Recovery & Resilience**:
+- **Resume**:
   - Resume interrupted downloads
 - **Progress Tracking**:
   - Real-time speed calculations

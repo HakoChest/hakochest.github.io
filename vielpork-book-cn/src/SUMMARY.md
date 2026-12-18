@@ -12,8 +12,5 @@
   - [内置UrlResolver](./custom-resolver/url-resolver.md)
   - [OsuBeatmapResolver](./custom-resolver/osu-beatmap-resolver.md)
 - [更改日志](./change-log.md)
-- [路线图](./roadmap.md)
 - [附录](./appendix.md)
 - [问题反馈](./troubleshooting.md)
-- [后记](./ending.md)
-- [参考](./reference.md)

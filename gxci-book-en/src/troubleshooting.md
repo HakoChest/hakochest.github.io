@@ -1,9 +1,5 @@
-# Troubleshoting
+# Troubleshooting
 
-If you have any questions, please issue it.
+If you run into a problem, search the existing issues first, then open a reproducible report at [GXCI Issues](https://github.com/Islatri/gxci/issues).
 
-If you want to contribute, please fork it and pull request.
-
-If you want to contact me, you can email me: `zoneherobrine@gmail.com`;
-
-or by Tencent QQ: 2212540603 (with related information in the friend request)
+Include the environment, versions, minimal reproduction, expected result, and actual result. Do not post personal contact details, credentials, or sensitive camera images.

@@ -1,31 +1,31 @@
 # 使用实例：OsynicDownloader
 
-[osynic_downloader](https://github.com/osynicite/osynic_downloader) 是一款高效的osu!谱面下载工具，基于[vielpork](https://github.com/islatri/vielpork)开发，支持两种输入格式和并行下载，专为音游玩家和多设备谱面同步打造。
+[osynic_downloader](https://github.com/Osynicite/osynic_downloader) 是基于 [Vielpork](https://github.com/Islatri/vielpork) 的 osu! 谱面集下载工具与 TUI 应用，支持两种输入格式和并发下载。
 
 ![osynic_downloader.gif](https://s2.loli.net/2025/03/10/hasqOmgctyG4TWd.gif)
 
-推荐搭配[osynic_serializer](https://github.com/osynicite/osynic_serializer)使用，实现osu!谱面的快速序列化。
+可以搭配 [osynic_serializer](https://github.com/Osynicite/osynic_serializer) 序列化 osu! 谱面数据。
 
 ![osynic_serializer.gif](https://s2.loli.net/2025/03/10/cwsgFnTEa76xiWQ.gif)
 
-## ✨ 特性
+## 功能
 
-- **双模式输入**：支持osu!谱面集ID列表和Osynic序列化生成的JSON格式
-- **多下载源**：目前支持OsuDirect、OsuApiV2、SayoApi和ChimuApi共四种下载源
-- **并发支持**：多线程并发下载加速（默认4线程）（请注意各osu!镜像站API的并发限制！文明使用！）
-- **智能管理**：自动创建目录结构，自定义保存路径
-- **可视化进度**：实时TUI进度显示（支持终端256色）
-- **错误恢复**：无畏中断，自动断点续传
+- **双模式输入**：支持 osu! 谱面集 ID 列表和 Osynic 序列化后的 JSON。
+- **下载源**：支持 OsuDirect、OsuApiV2、SayoApi 与 ChimuApi。
+- **并发下载**：默认 4 线程；请遵守各镜像站的并发限制。
+- **输出路径**：自动创建目录，可用 `--output` 指定保存路径。
+- **终端进度**：使用 TUI 显示下载进度。
+- **断点续传**：中断后重新运行可继续下载。
 
-## 📦 安装
+## 安装
 
-### 预编译版本
+### 从 crates.io 安装
 
 ```bash
 cargo install osynic_downloader
 ```
 
-### 源码编译
+### 从源码构建
 
 ```bash
 git clone https://github.com/osynicite/osynic_downloader
@@ -33,7 +33,7 @@ cd osynic_downloader
 cargo build --release
 ```
 
-## 🚀 快速开始
+## 快速开始
 
 ### 基本使用
 
@@ -45,7 +45,7 @@ osynic-dl --beatmapsets json/sets.json -o ./osu_maps -c 8
 osynic-dl --osynic-songs json/songs.json --output ./music
 ```
 
-### 输入JSON示例
+### 输入 JSON 示例
 
 **sets.json**（Beatmapsets模式）:
 
@@ -76,7 +76,7 @@ osynic-dl --osynic-songs json/songs.json --output ./music
 ]
 ```
 
-## ⚙️ 参数详解
+## 命令行参数
 
 | 参数           | 简写 | 默认值      | 说明                                 |
 | -------------- | ---- | ----------- | ------------------------------------ |
@@ -89,28 +89,18 @@ osynic-dl --osynic-songs json/songs.json --output ./music
 | --concurrency  | -c   | 4           | 下载并发数（1-16）                   |
 | --help         | -h   | -           | 显示帮助信息                         |
 
-## 支持的osu!下载源
+## 下载源
 
 1. **OsuDirect**：osu!官方谱面下载源（需osu账号密码，做URL传参）
 2. **OsuApiV2**: osu!lazer的谱面下载源（需osu账号密码，做Basic认证）
 3. **SayoApi**（默认）：Sayobot谱面下载源（无需登录）
 4. **ChimuApi**：Chimu.moe谱面下载源（无需登录）
 
-## 📌 注意事项
+## 注意事项
 
 1. 视频下载适配（no_video）暂未实现，相关选项会被忽略
 2. 下载文件命名遵循`{{filename}}`命名规则
 3. 使用`Ctrl+C`中断下载进程后，可重新运行恢复下载
-4. 建议使用稳定的网络连接以获得最佳体验
+## 许可证
 
-## 🤝 贡献指南
-
-欢迎通过Issue提交建议或Pull Request参与开发！请确保：
-
-- 遵循Rust官方编码规范
-- 新增功能需附带测试用例
-- 提交前运行`cargo fmt`和`cargo clippy`
-
-## 📜 开源协议
-
-本项目基于 [MIT License](LICENSE) 开源，请尊重原作者的著作权。使用osu!相关资源时请遵守[osu!社区准则](https://osu.ppy.sh/wiki/zh/Legal)。
+osynic_downloader 使用 [MIT License](https://github.com/Osynicite/osynic_downloader/blob/master/LICENSE)。使用 osu! 相关资源时请遵守 [osu! 社区准则](https://osu.ppy.sh/wiki/zh/Legal)。
