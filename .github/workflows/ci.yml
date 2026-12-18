@@ -119,9 +119,9 @@ jobs:
     timeout-minutes: 12
     permissions:
       contents: write
-    environment:
-      name: github-pages
-      url: https://hakochest.github.io/
+    # Pages is served from the gh-pages branch. Its repository environment
+    # currently rejects main, and branch publishing does not require that
+    # Actions environment.
     concurrency:
       group: pages
       cancel-in-progress: false
