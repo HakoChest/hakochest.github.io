@@ -8,5 +8,5 @@ src = "src"
 [output.html]
 additional-css = ["theme/pagetoc.css"]
 additional-js  = ["theme/pagetoc.js"]
-site-url = "/gxci-cn/"
+site-url = "/gxci-en/"
 use-site-url-as-root = true
