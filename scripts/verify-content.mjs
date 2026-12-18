@@ -120,12 +120,26 @@ function validateIssueForm(data, relative) {
     }
     if (field.type === 'dropdown' || field.type === 'checkboxes') {
       const options = field.attributes.options
-      if (
-        !Array.isArray(options) ||
-        options.length === 0 ||
-        options.some((option) => typeof option !== 'string' || !option.trim())
-      ) {
+      if (!Array.isArray(options) || options.length === 0) {
         errors.push(`${label} options 必须是非空字符串数组`)
+      } else if (field.type === 'dropdown') {
+        if (options.some((option) => typeof option !== 'string' || !option.trim())) {
+          errors.push(`${label} dropdown options 必须是非空字符串数组`)
+        }
+      } else {
+        const validCheckboxOption = (option) =>
+          (typeof option === 'string' && option.trim() !== '') ||
+          (option &&
+            typeof option === 'object' &&
+            typeof option.label === 'string' &&
+            option.label.trim() !== '' &&
+            (option.required === undefined ||
+              typeof option.required === 'boolean'))
+        if (options.some((option) => !validCheckboxOption(option))) {
+          errors.push(
+            `${label} checkboxes options 必须是字符串或带 label 的选项对象`,
+          )
+        }
       }
     }
   }
