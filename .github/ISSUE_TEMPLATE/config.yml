@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 文档站点
+    url: https://hakochest.github.io/
+    about: 提交前可先确认线上页面和文档入口的当前表现。
+  - name: 贡献指南
+    url: https://github.com/HakoChest/hakochest.github.io/blob/main/CONTRIBUTING.md
+    about: 查看开发环境、提交前检查、内容规则与 PR 流程。

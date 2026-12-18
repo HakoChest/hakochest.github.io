@@ -1,0 +1,53 @@
+name: Feature request
+description: 建议站点能力、内容、测试、文档或维护流程改进
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题或缺口
+      description: 现在不能做什么？请附页面路径、代码位置或实际命令输出。
+      placeholder: "例如：新增一本书时没有统一入口，导致首页与部署路径不一致。"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议范围
+      description: 应该改什么，并明确不做什么、已知兼容性影响。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 评审如何确认完成？给出可运行的命令、测试或页面断言。
+      placeholder: |
+        - [ ] 添加/修改相应测试
+        - [ ] `npm run verify` 通过
+        - [ ] CHANGELOG / 文档同步
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 领域
+      options:
+        - Vue 首页
+        - mdBook 内容与配置
+        - TypeDoc 外部 API 文档
+        - 测试与校验脚本
+        - CI / 部署 / 依赖
+        - 文档 / Agent 基础设施
+        - 其他
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 本请求不包含凭据、个人联系方式或私人数据。
+          required: true
