@@ -1,0 +1,166 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import test from 'node:test'
+import {
+  formatPackageSpec,
+  resolveInside,
+  validateTypedocConfig,
+  TypedocConfigError,
+} from '../scripts/lib/typedoc-config.mjs'
+import {
+  normalizeGithubRepository,
+  rewriteMissingReadmeLinks,
+} from '../scripts/lib/typedoc-readme.mjs'
+
+const validEntry = {
+  package: '@example/docs',
+  version: '1.2.3',
+  deployPath: 'example-docs',
+  entryPoints: ['./index.d.ts'],
+}
+
+test('project config is valid and pins both package versions', () => {
+  const config = JSON.parse(
+    fs.readFileSync(path.resolve('typedoc-config.json'), 'utf8'),
+  )
+  const items = validateTypedocConfig(config)
+  assert.equal(items.length, 2)
+  assert.deepEqual(
+    items.map(formatPackageSpec),
+    [
+      '@osynicite/osynic-osuapi@0.1.11',
+      '@osynicite/osynic-osudb@0.1.6',
+    ],
+  )
+  assert.deepEqual(items[0].entryPoints, ['osynic_osuapi.d.ts'])
+})
+
+test('validation normalizes safe relative entry points and deploy paths', () => {
+  const [item] = validateTypedocConfig([
+    {
+      ...validEntry,
+      deployPath: 'api/example-docs',
+      entryPoints: ['./types\\index.d.ts'],
+    },
+  ])
+  assert.equal(item.deployPath, 'api/example-docs')
+  assert.deepEqual(item.entryPoints, ['types/index.d.ts'])
+  assert.equal(item.description, '')
+})
+
+test('validation rejects empty and non-array configs', () => {
+  for (const value of [{}, [], null]) {
+    assert.throws(() => validateTypedocConfig(value), TypedocConfigError)
+  }
+})
+
+test('validation rejects missing fields and a floating version', () => {
+  assert.throws(
+    () => validateTypedocConfig([{ ...validEntry, version: 'latest' }]),
+    /精确的 semver/,
+  )
+  assert.throws(
+    () => validateTypedocConfig([{ ...validEntry, entryPoints: [] }]),
+    /entryPoints 必须是非空数组/,
+  )
+})
+
+test('validation rejects unsafe packages, deploy paths, and entry points', () => {
+  assert.throws(
+    () => validateTypedocConfig([{ ...validEntry, package: '@bad; rm -rf /' }]),
+    /不是有效的 npm 包名/,
+  )
+  assert.throws(
+    () => validateTypedocConfig([{ ...validEntry, deployPath: '../escape' }]),
+    /安全的相对路径片段/,
+  )
+  assert.throws(
+    () =>
+      validateTypedocConfig([
+        { ...validEntry, entryPoints: ['../../outside.d.ts'] },
+      ]),
+    /必须位于包目录内/,
+  )
+  assert.throws(
+    () =>
+      validateTypedocConfig([
+        { ...validEntry, entryPoints: ['C:\\secret\\index.d.ts'] },
+      ]),
+    /必须位于包目录内/,
+  )
+})
+
+test('validation rejects duplicate packages and deployment paths', () => {
+  assert.throws(
+    () => validateTypedocConfig([validEntry, { ...validEntry }]),
+    /deployPath.*重复/,
+  )
+  assert.throws(
+    () =>
+      validateTypedocConfig([
+        validEntry,
+        { ...validEntry, package: '@example/other', deployPath: 'EXAMPLE-DOCS' },
+      ]),
+    /deployPath.*重复/,
+  )
+  assert.throws(
+    () =>
+      validateTypedocConfig([
+        validEntry,
+        { ...validEntry, deployPath: 'other' },
+      ]),
+    /package.*重复/,
+  )
+})
+
+test('resolveInside refuses traversal', () => {
+  assert.throws(() => resolveInside('C:\\site', '..\\outside'), /escapes/)
+  assert.throws(() => resolveInside('/site', '/outside'), /escapes/)
+  assert.equal(resolveInside('/site', 'api/docs'), path.resolve('/site', 'api/docs'))
+})
+
+test('README rewrite only changes missing local non-image links', () => {
+  const exists = (candidate) => candidate.endsWith('present.png')
+  const input = [
+    '[present](./present.png)',
+    '[missing English](./README_EN.md)',
+    '<a href="./README_EN.md">English</a>',
+    '[![License badge](https://img.shields.io/badge/license-MIT-green)](../LICENSE)',
+    '[license](../LICENSE#terms)',
+    '![remote](https://example.invalid/image.png)',
+  ].join('\n')
+  const result = rewriteMissingReadmeLinks(input, {
+    packageDir: '/tmp/package',
+    repositoryUrl: 'git+https://github.com/example/package.git',
+    ref: '0123456789abcdef0123456789abcdef01234567',
+    exists,
+  })
+  assert.match(result.markdown, /\[present\]\(\.\/present\.png\)/)
+  assert.match(
+    result.markdown,
+    /\[missing English\]\(https:\/\/github\.com\/example\/package\/blob\/0123456789abcdef0123456789abcdef01234567\/README_EN\.md\)/,
+  )
+  assert.match(
+    result.markdown,
+    /\[license\]\(https:\/\/github\.com\/example\/package\/blob\/0123456789abcdef0123456789abcdef01234567\/LICENSE#terms\)/,
+  )
+  assert.match(result.markdown, /!\[remote\]\(https:\/\/example\.invalid\/image\.png\)/)
+  assert.equal(result.rewrites.length, 4)
+  assert.ok(result.rewrites.every(({ to }) => to.startsWith('https://github.com/')))
+})
+
+test('repository URLs normalize from common npm forms', () => {
+  assert.equal(
+    normalizeGithubRepository({ url: 'git+https://github.com/Example/Repo.git' }),
+    'https://github.com/Example/Repo',
+  )
+  assert.equal(
+    normalizeGithubRepository('git@github.com:Example/Repo.git'),
+    'https://github.com/Example/Repo',
+  )
+  assert.throws(
+    () => normalizeGithubRepository('https://gitlab.com/example/repo'),
+    /只支持托管在 GitHub/,
+  )
+})
