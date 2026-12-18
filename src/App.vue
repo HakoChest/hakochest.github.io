@@ -1,10 +1,10 @@
 
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+  <div class="min-h-screen bg-linear-to-br from-slate-900 via-slate-800 to-slate-900">
     <!-- Header -->
     <header class="border-b border-slate-700 bg-slate-800/50 backdrop-blur-sm sticky top-0 z-50">
       <div class="max-w-6xl mx-auto px-6 py-4">
-        <h1 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+        <h1 class="text-3xl font-bold text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-cyan-400">
           HakoChest's Books
         </h1>
         <p class="text-slate-400 mt-1">Documentation & Knowledge Base</p>
