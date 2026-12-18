@@ -1,5 +1,7 @@
 book
 site
+playwright-report
+test-results
 
 # Logs
 logs
