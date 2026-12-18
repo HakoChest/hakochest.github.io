@@ -1,0 +1,1175 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title></title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/pagetoc.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title"></h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="简介"><a class="header" href="#简介">简介</a></h1>
+<p>Vielpork 是一个用 Rust 编写的多线程 HTTP 下载器，提供可自定义的报告器和资源解析策略。</p>
+<ul>
+<li>多线程下载</li>
+<li>多种内置报告器，适用于不同的集成方式</li>
+<li>路径策略与模板命名</li>
+<li>可定制的资源解析策略</li>
+<li>全局与单个任务的暂停/恢复</li>
+</ul>
+<pre class="mermaid">stateDiagram-v2
+    [*] --&gt; GlobalInit
+    GlobalInit --&gt; GlobalRunning: start_all()
+    GlobalRunning --&gt; GlobalSuspended: pause_all()
+    GlobalSuspended --&gt; GlobalRunning: resume_all()
+    GlobalRunning --&gt; GlobalStopped: cancel_all()
+    GlobalStopped --&gt; [*]
+    
+    state TaskStates {
+        [*] --&gt; TaskPending
+        TaskPending --&gt; TaskDownloading: start_task()
+        TaskDownloading --&gt; TaskPaused: pause_task()
+        TaskPaused --&gt; TaskDownloading: resume_task()
+        TaskDownloading --&gt; TaskCanceled: cancel_task()
+        TaskDownloading --&gt; TaskCompleted: finish()
+        TaskPaused --&gt; TaskCanceled: cancel_task()
+        TaskCanceled --&gt; [*]
+        TaskCompleted --&gt; [*]
+    }
+    
+    GlobalSuspended --&gt; TaskPaused : propagate
+    GlobalStopped --&gt; TaskCanceled : propagate
+</pre>
+<h2 id="相关项目"><a class="header" href="#相关项目">相关项目</a></h2>
+<ul>
+<li><a href="https://github.com/osynicite/osynic_downloader">osynic_downloader</a>: 基于vielpork的osu!谱面下载器，包含工具库和TUI应用</li>
+</ul>
+<h2 id="核心特性"><a class="header" href="#核心特性">核心特性</a></h2>
+<ul>
+<li><strong>多线程下载</strong>：利用 Rust 异步运行时并发下载分块</li>
+<li><strong>报告系统</strong>：
+<ul>
+<li>内置报告器：TUI进度条，CLI广播mpsc通道</li>
+<li>通过trait实现自定义报告器</li>
+</ul>
+</li>
+<li><strong>资源解析</strong>：
+<ul>
+<li>通过Resolver trait进行自定义解析逻辑</li>
+</ul>
+</li>
+<li><strong>断点续传</strong>：
+<ul>
+<li>继续上次中断的下载</li>
+</ul>
+</li>
+<li><strong>进度跟踪</strong>：
+<ul>
+<li>实时速度计算</li>
+<li>ETA估算</li>
+<li>详细的传输统计</li>
+</ul>
+</li>
+</ul>
+<h2 id="内置选项"><a class="header" href="#内置选项">内置选项</a></h2>
+<h3 id="报告器"><a class="header" href="#报告器">报告器</a></h3>
+<ul>
+<li><strong>TuiReporter</strong>：基于<code>indicatif</code>库的终端进度条</li>
+<li><strong>CliReporterBoardcastMpsc</strong>：一个广播进度更新到多个通道并用单个通道完成的报告器（使用示例：在Tonic gRPC服务器流中，rx类型只能是mpsc，因此我们需要将进度广播到mpsc通道，然后通过服务器将其发送到客户端）</li>
+</ul>
+<h3 id="解析器"><a class="header" href="#解析器">解析器</a></h3>
+<ul>
+<li><strong>UrlResolver</strong>：一个从URL下载资源的解析器，只是reqwest的简单包装</li>
+</ul>
+<h2 id="自定义组件"><a class="header" href="#自定义组件">自定义组件</a></h2>
+<p>您可以在<code>vielpork::base::traits</code>中查看所有trait并实现自己的组件。</p>
+<h3 id="自定义报告器"><a class="header" href="#自定义报告器">自定义报告器</a></h3>
+<ul>
+<li>这里有2个需要使用async_trait实现的trait：
+<ul>
+<li><code>ProgressReporter</code>：允许报告器处理进度更新的trait</li>
+<li><code>ResultReporter</code>：允许报告器处理操作或任务的结果的trait</li>
+</ul>
+</li>
+</ul>
+<h3 id="自定义解析器"><a class="header" href="#自定义解析器">自定义解析器</a></h3>
+<ul>
+<li>这里只有1个需要使用async_trait实现的trait：
+<ul>
+<li><code>ResourceResolver</code>：允许解析器从特定来源下载资源的trait</li>
+</ul>
+</li>
+</ul>
+<h2 id="后记或者说最开始的序章"><a class="header" href="#后记或者说最开始的序章">后记（或者说最开始的序章）</a></h2>
+<p>最开始找到了viel这个词，后面想了下rufen、ekstase、reichen</p>
+<p>但是正在我还在犹豫不决的时候，好朋友来寝室送了我一纸杯的熏猪肉丝</p>
+<p>所以我就直接取名叫做vielpork了，这个名字的意思是很多猪肉丝</p>
+<p>但如果是功能描述的话，这个下载器主打的是多报道通道下载，所以也是很多报道</p>
+<p>report的vielpork很接近，也还不错</p>
+<p>对于连续吃了一个星期免费粥的我来说，这个名字已经很好了</p>
+<p>哦对了，水煮肉片也可以算是VielPork了</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="快速开始"><a class="header" href="#快速开始">快速开始</a></h1>
+<p>主要分为如下几个部分</p>
+<ul>
+<li>初始例程</li>
+<li>流程控制</li>
+<li>使用实例：OsynicDownloader</li>
+</ul>
+<p>在阅读完初始例程后，您可以尝试运行示例代码，下载您需要的资源。</p>
+<p>然后，您可以尝试自定义Reporter和Resolver。</p>
+<ul>
+<li>自定义Reporter</li>
+<li>自定义Resolver</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="初始例程"><a class="header" href="#初始例程">初始例程</a></h1>
+<h2 id="安装"><a class="header" href="#安装">安装</a></h2>
+<p>在你的<code>Cargo.toml</code>中添加：</p>
+<pre><code class="language-toml">[dependencies]
+vielpork = "0.1.0"
+</code></pre>
+<h2 id="快速开始-1"><a class="header" href="#快速开始-1">快速开始</a></h2>
+<pre><pre class="playground"><code class="language-rust">
+use vielpork::downloader::Downloader;
+use vielpork::reporters::tui::TuiReporter;
+use vielpork::resolvers::url::UrlResolver;
+use vielpork::base::structs::DownloadOptions;
+use vielpork::base::enums::DownloadResource;
+use vielpork::error::Result;
+
+use std::sync::Arc;
+use tokio::sync::Mutex;
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;()&gt; {
+    let options: DownloadOptions = DownloadOptions::default()
+        .with_save_path("fetch".to_string())
+        .with_concurrency(3);
+
+    let downloader = Downloader::new(options, Box::new(UrlResolver::new()), Box::new(TuiReporter::new()));
+
+    let resources = vec![
+        DownloadResource::Url("https://example.com".to_string()),
+        DownloadResource::Url("https://example.com".to_string()),
+        DownloadResource::Url("https://example.com".to_string()),
+        DownloadResource::Url("https://example.com".to_string()),
+        DownloadResource::Url("https://example.com".to_string()),
+        DownloadResource::Url("https://example.com".to_string()),
+        DownloadResource::Url("https://example.com".to_string()),
+        DownloadResource::Url("https://example.com".to_string()),
+        DownloadResource::Url("https://example.com".to_string()),
+    ];
+
+    downloader.start(resources).await?;
+
+    loop {
+        tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+        // Because of the async nature of the downloader, we need to keep the main thread alive
+    }
+
+    Ok(())
+}</code></pre></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="流程控制"><a class="header" href="#流程控制">流程控制</a></h1>
+<p><code>vielpork</code>提供了完整的流程控制方法，以便于您在编写异步代码时更加方便地控制流程。</p>
+<ul>
+<li>
+<p>全局控制</p>
+<ul>
+<li><code>downloader.lock().await.start(resources).await?;</code></li>
+<li><code>downloader.lock().await.pause().await?;</code></li>
+<li><code>downloader.lock().await.resume().await?;</code></li>
+<li><code>downloader.lock().await.cancel().await?;</code></li>
+</ul>
+</li>
+<li>
+<p>任务控制</p>
+<ul>
+<li><code>downloader.lock().await.pause_task(resource).await?;</code></li>
+<li><code>downloader.lock().await.resume_task(resource).await?;</code></li>
+<li><code>downloader.lock().await.cancel_task(resource).await?;</code></li>
+</ul>
+</li>
+</ul>
+<p>直接在代码中使用即可，<code>vielpork</code>会自动处理任务的状态转换。</p>
+<h2 id="状态转移图"><a class="header" href="#状态转移图">状态转移图</a></h2>
+<pre class="mermaid">stateDiagram-v2
+    [*] --&gt; GlobalInit
+    GlobalInit --&gt; GlobalRunning: start_all()
+    GlobalRunning --&gt; GlobalSuspended: pause_all()
+    GlobalSuspended --&gt; GlobalRunning: resume_all()
+    GlobalRunning --&gt; GlobalStopped: cancel_all()
+    GlobalStopped --&gt; [*]
+    
+    state TaskStates {
+        [*] --&gt; TaskPending
+        TaskPending --&gt; TaskDownloading: start_task()
+        TaskDownloading --&gt; TaskPaused: pause_task()
+        TaskPaused --&gt; TaskDownloading: resume_task()
+        TaskDownloading --&gt; TaskCanceled: cancel_task()
+        TaskDownloading --&gt; TaskCompleted: finish()
+        TaskPaused --&gt; TaskCanceled: cancel_task()
+        TaskCanceled --&gt; [*]
+        TaskCompleted --&gt; [*]
+    }
+    
+    GlobalSuspended --&gt; TaskPaused : propagate
+    GlobalStopped --&gt; TaskCanceled : propagate
+</pre>
+<h2 id="合理的状态转换"><a class="header" href="#合理的状态转换">合理的状态转换</a></h2>
+<p><code>vielpork</code>的状态转换是有限状态机的形式，每个任务都有一个状态，每个任务的状态转换都是有限的。这样可以保证任务的状态转换是合理的，不会出现不合理的状态转换。</p>
+<h3 id="合理全局状态转换"><a class="header" href="#合理全局状态转换">合理全局状态转换</a></h3>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let valid = match (*current, new_state) {
+    (DownloaderState::Idle, DownloaderState::Idle) =&gt; true,
+    (DownloaderState::Idle, DownloaderState::Running) =&gt; true,
+    (DownloaderState::Running, DownloaderState::Suspended) =&gt; true,
+    (DownloaderState::Suspended, DownloaderState::Running) =&gt; true,
+    (DownloaderState::Stopped, DownloaderState::Idle) =&gt; true,
+    (_, DownloaderState::Stopped) =&gt; true,
+    _ =&gt; false,
+};
+<span class="boring">}</span></code></pre></pre>
+<h3 id="合理任务状态转换"><a class="header" href="#合理任务状态转换">合理任务状态转换</a></h3>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let valid = match (*current, new_state) {
+    (TaskState::Paused, TaskState::Downloading) =&gt; true,
+    (TaskState::Paused, TaskState::Paused) =&gt; true,
+    (TaskState::Paused, TaskState::Pending) =&gt; true,
+    (TaskState::Pending, TaskState::Paused) =&gt; true,
+    (TaskState::Pending, TaskState::Downloading) =&gt; true,
+    (TaskState::Downloading, TaskState::Paused) =&gt; true,
+    (TaskState::Downloading, TaskState::Completed) =&gt; true,
+    (TaskState::Failed, _) =&gt; true,
+    (_, TaskState::Failed) =&gt; true,
+    (_, TaskState::Canceled) =&gt; true,
+    _ =&gt; false,
+};
+<span class="boring">}</span></code></pre></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="使用实例osynicdownloader"><a class="header" href="#使用实例osynicdownloader">使用实例：OsynicDownloader</a></h1>
+<p><a href="https://github.com/Osynicite/osynic_downloader">osynic_downloader</a> 是基于 <a href="https://github.com/Islatri/vielpork">Vielpork</a> 的 osu! 谱面集下载工具与 TUI 应用，支持两种输入格式和并发下载。</p>
+<p><img src="https://s2.loli.net/2025/03/10/hasqOmgctyG4TWd.gif" alt="osynic_downloader.gif" /></p>
+<p>可以搭配 <a href="https://github.com/Osynicite/osynic_serializer">osynic_serializer</a> 序列化 osu! 谱面数据。</p>
+<p><img src="https://s2.loli.net/2025/03/10/cwsgFnTEa76xiWQ.gif" alt="osynic_serializer.gif" /></p>
+<h2 id="功能"><a class="header" href="#功能">功能</a></h2>
+<ul>
+<li><strong>双模式输入</strong>：支持 osu! 谱面集 ID 列表和 Osynic 序列化后的 JSON。</li>
+<li><strong>下载源</strong>：支持 OsuDirect、OsuApiV2、SayoApi 与 ChimuApi。</li>
+<li><strong>并发下载</strong>：默认 4 线程；请遵守各镜像站的并发限制。</li>
+<li><strong>输出路径</strong>：自动创建目录，可用 <code>--output</code> 指定保存路径。</li>
+<li><strong>终端进度</strong>：使用 TUI 显示下载进度。</li>
+<li><strong>断点续传</strong>：中断后重新运行可继续下载。</li>
+</ul>
+<h2 id="安装-1"><a class="header" href="#安装-1">安装</a></h2>
+<h3 id="从-cratesio-安装"><a class="header" href="#从-cratesio-安装">从 crates.io 安装</a></h3>
+<pre><code class="language-bash">cargo install osynic_downloader
+</code></pre>
+<h3 id="从源码构建"><a class="header" href="#从源码构建">从源码构建</a></h3>
+<pre><code class="language-bash">git clone https://github.com/osynicite/osynic_downloader
+cd osynic_downloader
+cargo build --release
+</code></pre>
+<h2 id="快速开始-2"><a class="header" href="#快速开始-2">快速开始</a></h2>
+<h3 id="基本使用"><a class="header" href="#基本使用">基本使用</a></h3>
+<pre><code class="language-bash"># 原生模式（ID列表）
+osynic-dl --beatmapsets json/sets.json -o ./osu_maps -c 8
+
+# Osynic模式（歌曲元数据）
+osynic-dl --osynic-songs json/songs.json --output ./music
+</code></pre>
+<h3 id="输入-json-示例"><a class="header" href="#输入-json-示例">输入 JSON 示例</a></h3>
+<p><strong>sets.json</strong>（Beatmapsets模式）:</p>
+<pre><code class="language-json">{
+    "beatmapset_ids": ["114514", "1919810", "1538879"]
+}
+</code></pre>
+<p><strong>songs.json</strong>（Songs模式）（Osynic）:</p>
+<pre><code class="language-json">[
+  {
+    "song_id": 1985060,
+    "artist_name": "ヒトリエ",
+    "mapper_name": "flake",
+    "song_name": "日常と地球の額縁 (wowaka x 初音ミク Edit)",
+    "no_video": false
+  },
+    {
+    "song_id": 1997071,
+    "artist_name": "ナブナ",
+    "mapper_name": "Ryuusei Aika",
+    "song_name": "始発とカフカ",
+    "no_video": false
+  }
+]
+</code></pre>
+<h2 id="命令行参数"><a class="header" href="#命令行参数">命令行参数</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>参数</th><th>简写</th><th>默认值</th><th>说明</th></tr></thead><tbody>
+<tr><td>--beatmapsets</td><td>-b</td><td>-</td><td>原生模式JSON文件路径</td></tr>
+<tr><td>--osynic-songs</td><td>-n</td><td>-</td><td>Osynic模式JSON文件路径</td></tr>
+<tr><td>--source</td><td>-s</td><td>SayoApi</td><td>osu!谱面下载源</td></tr>
+<tr><td>--username</td><td>-u</td><td>-</td><td>osu!账号（仅OsuDirect/OsuApiV2需要）</td></tr>
+<tr><td>--password</td><td>-p</td><td>-</td><td>osu!密码（仅OsuDirect/OsuApiV2需要）</td></tr>
+<tr><td>--output</td><td>-o</td><td>beatmapsets</td><td>下载目录（自动创建）</td></tr>
+<tr><td>--concurrency</td><td>-c</td><td>4</td><td>下载并发数（1-16）</td></tr>
+<tr><td>--help</td><td>-h</td><td>-</td><td>显示帮助信息</td></tr>
+</tbody></table>
+</div>
+<h2 id="下载源"><a class="header" href="#下载源">下载源</a></h2>
+<ol>
+<li><strong>OsuDirect</strong>：osu!官方谱面下载源（需osu账号密码，做URL传参）</li>
+<li><strong>OsuApiV2</strong>: osu!lazer的谱面下载源（需osu账号密码，做Basic认证）</li>
+<li><strong>SayoApi</strong>（默认）：Sayobot谱面下载源（无需登录）</li>
+<li><strong>ChimuApi</strong>：Chimu.moe谱面下载源（无需登录）</li>
+</ol>
+<h2 id="注意事项"><a class="header" href="#注意事项">注意事项</a></h2>
+<ol>
+<li>视频下载适配（no_video）暂未实现，相关选项会被忽略</li>
+<li>下载文件命名遵循<code>{{filename}}</code>命名规则</li>
+<li>使用<code>Ctrl+C</code>中断下载进程后，可重新运行恢复下载</li>
+</ol>
+<h2 id="许可证"><a class="header" href="#许可证">许可证</a></h2>
+<p>osynic_downloader 使用 <a href="https://github.com/Osynicite/osynic_downloader/blob/master/LICENSE">MIT License</a>。使用 osu! 相关资源时请遵守 <a href="https://osu.ppy.sh/wiki/zh/Legal">osu! 社区准则</a>。</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="自定义reporter"><a class="header" href="#自定义reporter">自定义Reporter</a></h1>
+<p>在<code>vielpork</code>中，Reporter是一个用于向外部报告下载任务进度和结果的接口。Reporter由两个trait构成，他们定义了一系列的方法，用于向外部报告下载任务的进度和结果。Reporter的实现可以是任何类型，只要它实现了这两个Reporter trait即可。</p>
+<p>在<code>vielport::base::traits</code>中定义的这两个trait是<code>ProgressReporter</code>和<code>ResultReporter</code>。<code>ProgressReporter</code>定义了三个方法，用于报告下载任务的开始、进度更新和结束。<code>ResultReporter</code>定义了一个方法，用于报告下载任务的结果。</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>#[async_trait]
+pub trait ProgressReporter
+{
+    async fn start_task(&amp;self, task_id: u32, total: u64) -&gt; Result&lt;()&gt;;
+    async fn update_progress(&amp;self, task_id: u32, progress: &amp;DownloadProgress) -&gt; Result&lt;()&gt;;
+    async fn finish_task(&amp;self, task_id: u32, result: DownloadResult) -&gt; Result&lt;()&gt;;
+}
+
+#[async_trait]
+pub trait ResultReporter
+{
+    async fn operation_result(&amp;self, operation: OperationType, code: u32, message: String) -&gt; Result&lt;()&gt;;
+}
+
+pub trait CombinedReporter: ProgressReporter + ResultReporter + Send + Sync {}
+impl&lt;T: ProgressReporter + ResultReporter + Send + Sync&gt; CombinedReporter for T {}
+
+<span class="boring">}</span></code></pre></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="内置使用实例一tuireporter"><a class="header" href="#内置使用实例一tuireporter">内置使用实例一：TuiReporter</a></h1>
+<p><code>vielpork</code>提供了一个内置的TUI报告器<code>TuiReporter</code>，用于在终端中显示下载任务的进度。<code>TuiReporter</code>实现了<code>ProgressReporter</code>和<code>ResultReporter</code>两个trait，用于向外部报告下载任务的进度和结果。</p>
+<p><code>TuiReporter</code>使用<code>indicatif</code>库来显示下载任务的进度。在下载任务开始时，<code>TuiReporter</code>会创建一个新的进度条，并在下载任务结束时更新进度条的状态。<code>TuiReporter</code>还会在下载任务结束时向外部报告下载任务的结果。</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span>
+<span class="boring">fn main() {
+</span>use crate::error::Result;
+use crate::base::structs::DownloadProgress;
+use crate::base::enums::{DownloadResult, OperationType};
+use crate::base::traits::{ProgressReporter, ResultReporter};
+use async_trait::async_trait;
+
+
+#[cfg(feature = "tui")]
+use indicatif::{ProgressBar, ProgressStyle,ProgressDrawTarget,MultiProgress};
+use std::collections::HashMap;
+use std::sync::Arc;
+use tokio::sync::Mutex;
+
+const MAX_CONCURRENT_BARS: usize = 10 ;
+
+// TUI 实现
+#[cfg(feature = "tui")]
+#[derive(Debug)]
+pub struct TuiReporter {
+    mp: MultiProgress,
+    bars: Arc&lt;Mutex&lt;HashMap&lt;u32, ProgressBar&gt;&gt;&gt;,
+}
+
+impl TuiReporter {
+    pub fn new() -&gt; Self {
+        let mp = Self::setup_global_progress();
+        Self {
+            mp,
+            bars: Arc::new(Mutex::new(HashMap::new())),
+        }
+    }
+    fn setup_global_progress() -&gt; MultiProgress {
+        let mp = MultiProgress::new();
+        mp.set_draw_target(ProgressDrawTarget::stdout());
+        mp
+    }
+
+    // 私有方法用于获取或创建进度条
+    async fn get_or_create_bar(&amp;self, task_id: u32, total: u64) -&gt; ProgressBar {
+        let mut bars = self.bars.lock().await;
+        
+        if bars.len() &gt;= MAX_CONCURRENT_BARS {
+            bars.retain(|_, bar| !bar.is_finished());
+        }
+
+        bars.entry(task_id)
+            .or_insert_with(|| {
+                let bar = ProgressBar::new(total);
+                // 关键修改：将进度条添加到 MultiProgress 系统
+                let bar = self.mp.add(bar); // 这行是核心修改
+                bar.set_style(ProgressStyle::with_template(&amp;format!(
+                    "{{spinner:.green}} [{{bar:.cyan/blue}}] {{bytes}}/{{total_bytes}} ({}) {{msg}}",
+                    task_id
+                ))
+                .unwrap_or(ProgressStyle::default_bar())
+                .progress_chars("#&gt;-"));
+                bar
+            });
+        
+        bars.get(&amp;task_id).unwrap_or(&amp;ProgressBar::hidden()).clone()
+    }
+}
+
+
+#[async_trait]
+impl ProgressReporter for TuiReporter {
+    async fn start_task(&amp;self, task_id: u32, total: u64) -&gt; Result&lt;()&gt; {
+        let bar = self.get_or_create_bar(task_id, total).await;
+        bar.set_message("Downloading...");
+        Ok(())
+    }
+
+    async fn update_progress(&amp;self, task_id: u32, progress: &amp;DownloadProgress) -&gt; Result&lt;()&gt; {
+        let bar = self.get_or_create_bar(task_id, progress.total_bytes).await;
+        bar.set_position(progress.bytes_downloaded);
+
+        let speed = if progress.rate &gt; 1_000_000.0 {
+            format!("{:.2} MB/s", progress.rate / 1_000_000.0)
+        } else if progress.rate &gt; 1_000.0 {
+            format!("{:.2} KB/s", progress.rate / 1_000.0)
+        } else {
+            format!("{:.0} B/s", progress.rate)
+        };
+
+        // 格式化剩余时间
+        let eta = if progress.remaining_time.as_secs() &gt; 60 {
+            format!("{}m {}s", 
+                progress.remaining_time.as_secs() / 60,
+                progress.remaining_time.as_secs() % 60)
+        } else {
+            format!("{}s", progress.remaining_time.as_secs())
+        };
+        
+        bar.set_message(format!("Speed: {} | ETA: {}", speed,eta));
+
+        
+        Ok(())
+    }
+
+    async fn finish_task(&amp;self, task_id: u32,result: DownloadResult) -&gt; Result&lt;()&gt; {
+        let mut bars = self.bars.lock().await;
+        if let Some(bar) = bars.remove(&amp;task_id) {
+            match result {
+                DownloadResult::Success { path ,duration ,.. } =&gt; {
+                    // 条的颜色变成绿色，还是#&gt;-
+                    bar.set_style(ProgressStyle::with_template(&amp;format!(
+                        "{{spinner:.green}} [{{bar:.green/blue}}] {{bytes}}/{{total_bytes}} ({}): {{msg}}",
+                        task_id
+                    ))?.progress_chars("#&gt;-"));
+                    let success_message = format!("✅ Done in {}s, saved to {}",duration.as_secs(),path.display());
+                    bar.finish_with_message(success_message)
+                },
+                DownloadResult::Failed { error,.. } =&gt; {
+                    // 条变成红色
+                    bar.set_style(ProgressStyle::default_bar().template(&amp;format!(
+                        "{{spinner:.red}} [{{bar:.red/blue}}] {{bytes}}/{{total_bytes}} ({}): {{msg}}",
+                        task_id
+                    ))?.progress_chars("#&gt;-"));
+                    let error_message = format!("❌ Error: {}", error);
+                    bar.abandon_with_message(error_message)
+                },
+                DownloadResult::Canceled =&gt; {
+                    // 条变成黄色
+                    bar.set_style(ProgressStyle::default_bar().template(&amp;format!(
+                        "{{spinner:.red}} [{{bar:.yellow/blue}}] {{bytes}}/{{total_bytes}} ({}): {{msg}}",
+                        task_id
+                    ))?.progress_chars("#&gt;-"));
+                    bar.abandon_with_message("⛔ Canceled")
+                },
+            }
+        }
+        Ok(())
+    }
+}
+
+#[async_trait]
+impl ResultReporter for TuiReporter {
+    async fn operation_result(&amp;self, operation: OperationType, code: u32, message: String) -&gt; Result&lt;()&gt; {
+        if code == 200 {
+            println!("{}: {}", operation, message);
+        } else {
+            eprintln!("{}: {}", operation, message);
+        }
+        Ok(())
+    }
+}
+
+<span class="boring">}</span></code></pre></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="内置使用实例二clireporterboardcastmpsc"><a class="header" href="#内置使用实例二clireporterboardcastmpsc">内置使用实例二：CliReporterBoardcastMpsc</a></h1>
+<p><code>vielpork</code>提供了一个内置的CLI广播报告器<code>CliReporterBoardcastMpsc</code>，用于将下载任务的进度广播到多个mpsc通道。<code>CliReporterBoardcastMpsc</code>实现了<code>ProgressReporter</code>和<code>ResultReporter</code>两个trait，用于向外部报告下载任务的进度和结果。</p>
+<p><code>CliReporterBoardcastMpsc</code>使用<code>tokio::sync::mpsc</code>来广播下载任务的进度。在下载任务开始时，<code>CliReporterBoardcastMpsc</code>会向多个mpsc通道发送进度更新消息，并在下载任务结束时向外部报告下载任务的结果。</p>
+<p>这个Reporter的实现比较简单，只需要在<code>ProgressReporter</code>和<code>ResultReporter</code>的方法中向多个mpsc通道发送消息即可。最开始是用来解决在Tonic gRPC服务器流中，rx类型只能是mpsc，因此我们需要将进度广播到mpsc通道，然后通过服务器将其发送到客户端。</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use crate::error::Result;
+use crate::base::traits::{ProgressReporter, ResultReporter};
+use crate::base::structs::DownloadProgress;
+use crate::base::enums::{ProgressEvent, DownloadResult, OperationType};
+use async_trait::async_trait;
+
+#[derive(Debug,Clone)]
+pub struct CliReporterBoardcastMpsc{
+    inner_tx: tokio::sync::broadcast::Sender&lt;ProgressEvent&gt;,
+    buffer_size: usize,
+}
+impl CliReporterBoardcastMpsc {
+    pub fn new(buffer_size: usize) -&gt; Self {
+        let (inner_tx, _) = tokio::sync::broadcast::channel(buffer_size);
+        Self { inner_tx, buffer_size }
+    }
+
+    pub fn subscribe_mpsc(&amp;self) -&gt; tokio::sync::mpsc::Receiver&lt;ProgressEvent&gt; {
+        let (tx, rx) = tokio::sync::mpsc::channel(self.buffer_size);
+        let mut inner_rx = self.inner_tx.subscribe();
+        
+        tokio::spawn(async move {
+            loop {
+                match inner_rx.recv().await {
+                    Ok(event) =&gt; {
+                        if tx.send(event).await.is_err() {
+                            break;
+                        }
+                    }
+                    Err(_) =&gt; {
+                        tokio::time::sleep(tokio::time::Duration::from_millis(100)).await;
+                    }
+                }
+            }
+        });
+        
+        rx
+    }
+
+    // 发送事件的方法
+    pub async fn send(&amp;self, event: ProgressEvent) -&gt; Result&lt;usize&gt; {
+        self.inner_tx.send(event)?;
+        Ok(self.inner_tx.receiver_count())
+    }
+
+    // 创建新订阅者
+    pub fn subscribe(&amp;self) -&gt; tokio::sync::broadcast::Receiver&lt;ProgressEvent&gt; {
+        self.inner_tx.subscribe()
+    }
+}
+
+#[async_trait]
+impl ProgressReporter for CliReporterBoardcastMpsc {
+    async fn start_task(&amp;self, task_id: u32, total: u64) -&gt;Result&lt;()&gt; {
+        self.send(ProgressEvent::Start { task_id, total }).await?;
+        Ok(())
+    }
+
+    async fn update_progress(&amp;self, task_id: u32, progress: &amp;DownloadProgress)-&gt;Result&lt;()&gt; {
+        self.send(ProgressEvent::Update { task_id, progress: progress.clone() }).await?;
+        Ok(())
+    }
+
+    async fn finish_task(&amp;self, task_id: u32,finish: DownloadResult) -&gt;Result&lt;()&gt;{
+        self.send(ProgressEvent::Finish { task_id ,finish}).await?;
+        Ok(())
+    }
+}
+
+#[async_trait]
+impl ResultReporter for CliReporterBoardcastMpsc {
+    async fn operation_result(&amp;self, operation: OperationType, code: u32, message: String) -&gt;Result&lt;()&gt; {
+        self.send(ProgressEvent::OperationResult { operation, code, message }).await?;
+        Ok(())
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="自定义resolver"><a class="header" href="#自定义resolver">自定义Resolver</a></h1>
+<p>在<code>vielpork</code>中，<code>Resolver</code>是一个trait，用于解析资源的来源。<code>vielpork</code>提供了一个内置的<code>UrlResolver</code>，用于从URL下载资源。您可以通过实现<code>Resolver</code> trait来自定义解析逻辑。</p>
+<p>在<code>vielport::base::traits</code>中定义的这个trait是<code>ResourceResolver</code>。<code>ResourceResolver</code>定义了一个方法，用于解析资源的来源。</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>#[async_trait]
+pub trait ResourceResolver: Send + Sync {
+    async fn resolve(&amp;self, resource: &amp;DownloadResource) -&gt; Result&lt;ResolvedResource&gt;;
+}
+<span class="boring">}</span></code></pre></pre>
+<h2 id="resolver何为"><a class="header" href="#resolver何为">Resolver何为？</a></h2>
+<p><code>Resolver</code>用来将<code>DownloadResource</code>转换为<code>ResolvedResource</code>。<code>DownloadResource</code>是一个枚举类型，它包含了资源的不同类型。<code>ResolvedResource</code>是一个结构体，它包含了HTTP请求所需的详细信息。</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// `vielpork::base::enums`中定义的`DownloadResource`枚举类型
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum DownloadResource {
+    Url(String),
+    Id(String), 
+    Params(Vec&lt;String&gt;),
+    HashMap(HashMap&lt;String, String&gt;),
+    Resolved(ResolvedResource),
+}
+<span class="boring">}</span></code></pre></pre>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// `vielpork::base::structs`中定义的`ResolvedResource`结构体
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ResolvedResource {
+    pub id: u32,
+    pub url: String,
+    pub headers: Vec&lt;(String, String)&gt;,
+    pub auth: Option&lt;AuthMethod&gt;,
+}
+<span class="boring">}</span></code></pre></pre>
+<p>其中，<code>AuthMethod</code>支持<code>Basic</code>、<code>Bearer</code>以及<code>ApiKey</code>三种认证方式。</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// `vielpork::base::enums`中定义的`AuthMethod`枚举类型
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub enum AuthMethod {
+    None,
+    Basic { username: String, password: String },
+    Bearer { token: String },
+    ApiKey { key: String, header: String },
+}
+<span class="boring">}</span></code></pre></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="内置使用实例一urlresolver"><a class="header" href="#内置使用实例一urlresolver">内置使用实例一：UrlResolver</a></h1>
+<p><code>UrlResolver</code>是一个简单的解析器，用于从URL下载资源。</p>
+<p>实际上，<code>UrlResolver</code>只是一个简单的reqwest包装器，它将URL转换为<code>ResolvedResource</code>。</p>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span>
+<span class="boring">fn main() {
+</span>use crate::error::Result;
+use crate::base::traits::ResourceResolver;
+use crate::base::structs::ResolvedResource;
+use crate::base::enums::DownloadResource;
+use crate::base::algorithms::generate_task_id;
+use async_trait::async_trait;
+
+#[derive(Debug,Clone)]
+pub struct UrlResolver {}
+
+impl UrlResolver {
+    pub fn new() -&gt; Self {
+        Self {}
+    }
+}
+
+#[async_trait]
+impl ResourceResolver for UrlResolver {
+    async fn resolve(&amp;self, resource: &amp;DownloadResource) -&gt; Result&lt;ResolvedResource&gt; {
+        match resource {
+            DownloadResource::Url(url) =&gt; {
+                Ok(ResolvedResource{
+                    id: generate_task_id(url),
+                    url: url.clone(),
+                    headers: vec![],
+                    auth: None,
+                })
+            }
+            DownloadResource::Resolved(resolved) =&gt; {
+                Ok(resolved.clone())
+            }
+            _ =&gt; {
+                Err("Unsupported resource type".into())
+            }
+        }
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="外部使用实例一osubeatmapresolver"><a class="header" href="#外部使用实例一osubeatmapresolver">外部使用实例一：OsuBeatmapResolver</a></h1>
+<p>这一部分可以详见<a href="https://crates.io/crates/osynic_downloader">osynic_downloader</a>的源码。</p>
+<p><code>osynic_downloader</code>是一个基于<code>vielpork</code>的osu!谱面下载器，包含工具库和TUI应用。</p>
+<p>它使用的Resolver是<code>OsuBeatmapResolver</code>，这个Resolver是一个从osu!官网、API以及各打镜像站下载谱面的资源解析器。</p>
+<p>例如：</p>
+<ul>
+<li>对于Url类型的资源，直接返回Url；</li>
+<li>对于Id类型的资源，根据Id生成Url，使用默认的下载源；</li>
+<li>对于Params类型的资源，根据参数生成Url，使用参数指定的下载源；</li>
+<li>对于HashMap类型的资源，根据HashMap生成Url，使用参数指定的下载源。</li>
+</ul>
+<pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use vielpork::base::traits::ResourceResolver;
+use vielpork::base::structs::ResolvedResource;
+use vielpork::base::enums::{DownloadResource,AuthMethod};
+use vielpork::base::algorithms::generate_task_id;
+use async_trait::async_trait;
+
+use crate::sources::{DownloadSource, DownloadSourceType};
+use crate::url::form_url;
+
+#[derive(Debug,Clone)]
+pub struct OsuBeatmapsetResolver {}
+
+impl OsuBeatmapsetResolver {
+    pub fn new() -&gt; Self {
+        Self {}
+    }
+}
+
+#[async_trait]
+impl ResourceResolver for OsuBeatmapsetResolver {
+    async fn resolve(&amp;self, resource: &amp;DownloadResource) -&gt; vielpork::error::Result&lt;ResolvedResource&gt; {
+        match resource {
+            DownloadResource::Url(url) =&gt; {
+                Ok(ResolvedResource{
+                    id: generate_task_id(url),
+                    url: url.clone(),
+                    headers: vec![],
+                    auth: None,
+                })
+            }
+            DownloadResource::Id(id) =&gt; {
+                let beatmapset_id: u32;
+                match id.parse::&lt;u32&gt;() {
+                    Ok(id) =&gt; {
+                        beatmapset_id = id;
+                    }
+                    Err(_) =&gt; {
+                        return Err("Invalid beatmapset id".into());
+                    }
+                }
+                let download_source = DownloadSource::from(DownloadSourceType::Default);
+                let base_url = download_source.base_url.clone();
+                let url = form_url(&amp;base_url, &amp;beatmapset_id, "", "").map_err(|e| e.to_string())?;
+                Ok(ResolvedResource{
+                    id: beatmapset_id,
+                    url: url.clone(),
+                    headers: vec![],
+                    auth: None,
+                })
+            }
+            DownloadResource::Params(params) =&gt; {
+                let beatmapset_id: u32;
+                let source: String;
+
+                match params.get(0) {
+                    Some(id) =&gt; {
+                        match id.parse::&lt;u32&gt;() {
+                            Ok(id) =&gt; {
+                                beatmapset_id = id;
+                            }
+                            Err(_) =&gt; {
+                                return Err("Invalid beatmapset id".into());
+                            }
+                        }
+                    }
+                    None =&gt; {
+                        return Err("Missing beatmapset_id".into());
+                    }
+                }
+                match params.get(1) {
+                    Some(src) =&gt; {
+                        source = src.clone();
+                    }
+                    None =&gt; {
+                        return Err("Missing source".into());
+                    }
+                }
+                let download_source = DownloadSource::from(DownloadSourceType::from(source));
+                let base_url = download_source.base_url.clone();
+
+                let username: String;
+                let password: String;
+
+                let url: String;
+                if download_source.requires_osu_credentials {
+                    match params.get(2) {
+                        Some(name) =&gt; {
+                            username = name.clone();
+                        }
+                        None =&gt; {
+                            return Err("Missing username".into());
+                        }
+                    }
+                    match params.get(3) {
+                        Some(pass) =&gt; {
+                            password = pass.clone();
+                        }
+                        None =&gt; {
+                            return Err("Missing password".into());
+                        }
+                    }
+                    if download_source.requires_basic_auth{
+                        url = form_url(&amp;base_url, &amp;beatmapset_id, "","").map_err(|e| e.to_string())?;
+                        Ok(
+                            ResolvedResource{
+                                id:beatmapset_id,
+                                url: url.clone(),
+                                headers: vec![],
+                                auth: Some(AuthMethod::Basic { username, password }),
+                            }
+                        )
+                    } else {
+                        let hashed_password = format!("{:x}", md5::compute(password));
+                        url = form_url(&amp;base_url, &amp;beatmapset_id, &amp;username, &amp;hashed_password).map_err(|e| e.to_string())?;
+                        Ok(
+                            ResolvedResource{
+                                id:beatmapset_id,
+                                url: url.clone(),
+                                headers: vec![],
+                                auth: None,
+                            }
+                        )
+                    }
+                } else {
+                    url = form_url(&amp;base_url, &amp;beatmapset_id, "", "").map_err(|e| e.to_string())?;
+                    Ok(
+                        ResolvedResource{
+                            id:beatmapset_id,
+                            url: url.clone(),
+                            headers: vec![],
+                            auth: None,
+                        }
+                    )
+                }
+
+            }
+            DownloadResource::HashMap(hashmap) =&gt; {
+                let beatmapset_id: u32;
+                let source: String;
+                match hashmap.get("beatmapset_id") {
+                    Some(id) =&gt; {
+                        match id.parse::&lt;u32&gt;() {
+                            Ok(id) =&gt; {
+                                beatmapset_id = id;
+                            }
+                            Err(_) =&gt; {
+                                return Err("Invalid beatmapset id".into());
+                            }
+                        }
+                    }
+                    None =&gt; {
+                        return Err("Missing beatmapset_id".into());
+                    }
+                }
+                match hashmap.get("source") {
+                    Some(src) =&gt; {
+                        source = src.clone();
+                    }
+                    None =&gt; {
+                        return Err("Missing source".into());
+                    }
+                }
+                let download_source = DownloadSource::from(DownloadSourceType::from(source));
+                let base_url = download_source.base_url.clone();
+
+                let username: String;
+                let password: String;
+
+                let url: String;
+                if download_source.requires_osu_credentials {
+                    match hashmap.get("username") {
+                        Some(name) =&gt; {
+                            username = name.clone();
+                        }
+                        None =&gt; {
+                            return Err("Missing username".into());
+                        }
+                    }
+                    match hashmap.get("password") {
+                        Some(pass) =&gt; {
+                            password = pass.clone();
+                        }
+                        None =&gt; {
+                            return Err("Missing password".into());
+                        }
+                    }
+                    if download_source.requires_basic_auth{
+                        url = form_url(&amp;base_url, &amp;beatmapset_id, "","").map_err(|e| e.to_string())?;
+                        Ok(
+                            ResolvedResource{
+                                id:beatmapset_id,
+                                url: url.clone(),
+                                headers: vec![],
+                                auth: Some(AuthMethod::Basic { username, password }),
+                            }
+                        )
+                    } else {
+                        let hashed_password = format!("{:x}", md5::compute(password));
+                        url = form_url(&amp;base_url, &amp;beatmapset_id, &amp;username, &amp;hashed_password).map_err(|e| e.to_string())?;
+                        Ok(
+                            ResolvedResource{
+                                id:beatmapset_id,
+                                url: url.clone(),
+                                headers: vec![],
+                                auth: None,
+                            }
+                        )
+                    }
+                } else {
+                    url = form_url(&amp;base_url, &amp;beatmapset_id, "", "").map_err(|e| e.to_string())?;
+                    Ok(
+                        ResolvedResource{
+                            id:beatmapset_id,
+                            url: url.clone(),
+                            headers: vec![],
+                            auth: None,
+                        }
+                    )
+                }                
+            }
+            DownloadResource::Resolved(resolved) =&gt; {
+                Ok(resolved.clone())
+            }
+        }
+    }
+}
+
+<span class="boring">}</span></code></pre></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="更改日志"><a class="header" href="#更改日志">更改日志</a></h1>
+<h2 id="01"><a class="header" href="#01">0.1</a></h2>
+<ul>
+<li>从<code>osynic_core</code>里面的<code>download</code>模块抽离出了通用化的HTTP下载器逻辑，并在支持了自定义Reporter和Resolver之后，将其独立为<code>vielpork</code>库</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="附录"><a class="header" href="#附录">附录</a></h1>
+<h2 id="状态图"><a class="header" href="#状态图">状态图</a></h2>
+<pre class="mermaid">stateDiagram-v2
+    [*] --&gt; GlobalInit
+    GlobalInit --&gt; GlobalRunning: start_all()
+    GlobalRunning --&gt; GlobalSuspended: pause_all()
+    GlobalSuspended --&gt; GlobalRunning: resume_all()
+    GlobalRunning --&gt; GlobalStopped: cancel_all()
+    GlobalStopped --&gt; [*]
+    
+    state TaskStates {
+        [*] --&gt; TaskPending
+        TaskPending --&gt; TaskDownloading: start_task()
+        TaskDownloading --&gt; TaskPaused: pause_task()
+        TaskPaused --&gt; TaskDownloading: resume_task()
+        TaskDownloading --&gt; TaskCanceled: cancel_task()
+        TaskDownloading --&gt; TaskCompleted: finish()
+        TaskPaused --&gt; TaskCanceled: cancel_task()
+        TaskCanceled --&gt; [*]
+        TaskCompleted --&gt; [*]
+    }
+    
+    GlobalSuspended --&gt; TaskPaused : propagate
+    GlobalStopped --&gt; TaskCanceled : propagate
+</pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="问题反馈"><a class="header" href="#问题反馈">问题反馈</a></h1>
+<p>如果发现问题或有改进建议，请在 <a href="https://github.com/Islatri/vielpork/issues">Vielpork 仓库</a> 提交 Issue 或 Pull Request。</p>
+<p>提交前请运行 <code>cargo fmt</code>，并为新功能或修复补充测试。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/pagetoc.js"></script>
+        <script src="theme/mermaid.min.js"></script>
+        <script src="theme/mermaid-init.js"></script>
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

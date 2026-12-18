@@ -1,0 +1,316 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>使用实例：OsynicDownloader</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/pagetoc.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title"></h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="使用实例osynicdownloader"><a class="header" href="#使用实例osynicdownloader">使用实例：OsynicDownloader</a></h1>
+<p><a href="https://github.com/Osynicite/osynic_downloader">osynic_downloader</a> 是基于 <a href="https://github.com/Islatri/vielpork">Vielpork</a> 的 osu! 谱面集下载工具与 TUI 应用，支持两种输入格式和并发下载。</p>
+<p><img src="https://s2.loli.net/2025/03/10/hasqOmgctyG4TWd.gif" alt="osynic_downloader.gif" /></p>
+<p>可以搭配 <a href="https://github.com/Osynicite/osynic_serializer">osynic_serializer</a> 序列化 osu! 谱面数据。</p>
+<p><img src="https://s2.loli.net/2025/03/10/cwsgFnTEa76xiWQ.gif" alt="osynic_serializer.gif" /></p>
+<h2 id="功能"><a class="header" href="#功能">功能</a></h2>
+<ul>
+<li><strong>双模式输入</strong>：支持 osu! 谱面集 ID 列表和 Osynic 序列化后的 JSON。</li>
+<li><strong>下载源</strong>：支持 OsuDirect、OsuApiV2、SayoApi 与 ChimuApi。</li>
+<li><strong>并发下载</strong>：默认 4 线程；请遵守各镜像站的并发限制。</li>
+<li><strong>输出路径</strong>：自动创建目录，可用 <code>--output</code> 指定保存路径。</li>
+<li><strong>终端进度</strong>：使用 TUI 显示下载进度。</li>
+<li><strong>断点续传</strong>：中断后重新运行可继续下载。</li>
+</ul>
+<h2 id="安装"><a class="header" href="#安装">安装</a></h2>
+<h3 id="从-cratesio-安装"><a class="header" href="#从-cratesio-安装">从 crates.io 安装</a></h3>
+<pre><code class="language-bash">cargo install osynic_downloader
+</code></pre>
+<h3 id="从源码构建"><a class="header" href="#从源码构建">从源码构建</a></h3>
+<pre><code class="language-bash">git clone https://github.com/osynicite/osynic_downloader
+cd osynic_downloader
+cargo build --release
+</code></pre>
+<h2 id="快速开始"><a class="header" href="#快速开始">快速开始</a></h2>
+<h3 id="基本使用"><a class="header" href="#基本使用">基本使用</a></h3>
+<pre><code class="language-bash"># 原生模式（ID列表）
+osynic-dl --beatmapsets json/sets.json -o ./osu_maps -c 8
+
+# Osynic模式（歌曲元数据）
+osynic-dl --osynic-songs json/songs.json --output ./music
+</code></pre>
+<h3 id="输入-json-示例"><a class="header" href="#输入-json-示例">输入 JSON 示例</a></h3>
+<p><strong>sets.json</strong>（Beatmapsets模式）:</p>
+<pre><code class="language-json">{
+    "beatmapset_ids": ["114514", "1919810", "1538879"]
+}
+</code></pre>
+<p><strong>songs.json</strong>（Songs模式）（Osynic）:</p>
+<pre><code class="language-json">[
+  {
+    "song_id": 1985060,
+    "artist_name": "ヒトリエ",
+    "mapper_name": "flake",
+    "song_name": "日常と地球の額縁 (wowaka x 初音ミク Edit)",
+    "no_video": false
+  },
+    {
+    "song_id": 1997071,
+    "artist_name": "ナブナ",
+    "mapper_name": "Ryuusei Aika",
+    "song_name": "始発とカフカ",
+    "no_video": false
+  }
+]
+</code></pre>
+<h2 id="命令行参数"><a class="header" href="#命令行参数">命令行参数</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>参数</th><th>简写</th><th>默认值</th><th>说明</th></tr></thead><tbody>
+<tr><td>--beatmapsets</td><td>-b</td><td>-</td><td>原生模式JSON文件路径</td></tr>
+<tr><td>--osynic-songs</td><td>-n</td><td>-</td><td>Osynic模式JSON文件路径</td></tr>
+<tr><td>--source</td><td>-s</td><td>SayoApi</td><td>osu!谱面下载源</td></tr>
+<tr><td>--username</td><td>-u</td><td>-</td><td>osu!账号（仅OsuDirect/OsuApiV2需要）</td></tr>
+<tr><td>--password</td><td>-p</td><td>-</td><td>osu!密码（仅OsuDirect/OsuApiV2需要）</td></tr>
+<tr><td>--output</td><td>-o</td><td>beatmapsets</td><td>下载目录（自动创建）</td></tr>
+<tr><td>--concurrency</td><td>-c</td><td>4</td><td>下载并发数（1-16）</td></tr>
+<tr><td>--help</td><td>-h</td><td>-</td><td>显示帮助信息</td></tr>
+</tbody></table>
+</div>
+<h2 id="下载源"><a class="header" href="#下载源">下载源</a></h2>
+<ol>
+<li><strong>OsuDirect</strong>：osu!官方谱面下载源（需osu账号密码，做URL传参）</li>
+<li><strong>OsuApiV2</strong>: osu!lazer的谱面下载源（需osu账号密码，做Basic认证）</li>
+<li><strong>SayoApi</strong>（默认）：Sayobot谱面下载源（无需登录）</li>
+<li><strong>ChimuApi</strong>：Chimu.moe谱面下载源（无需登录）</li>
+</ol>
+<h2 id="注意事项"><a class="header" href="#注意事项">注意事项</a></h2>
+<ol>
+<li>视频下载适配（no_video）暂未实现，相关选项会被忽略</li>
+<li>下载文件命名遵循<code>{{filename}}</code>命名规则</li>
+<li>使用<code>Ctrl+C</code>中断下载进程后，可重新运行恢复下载</li>
+</ol>
+<h2 id="许可证"><a class="header" href="#许可证">许可证</a></h2>
+<p>osynic_downloader 使用 <a href="https://github.com/Osynicite/osynic_downloader/blob/master/LICENSE">MIT License</a>。使用 osu! 相关资源时请遵守 <a href="https://osu.ppy.sh/wiki/zh/Legal">osu! 社区准则</a>。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../getting-started/flow-control.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../custom-reporter/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../getting-started/flow-control.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../custom-reporter/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/pagetoc.js"></script>
+        <script src="../theme/mermaid.min.js"></script>
+        <script src="../theme/mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
