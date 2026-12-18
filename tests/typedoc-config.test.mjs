@@ -11,6 +11,7 @@ import {
 import {
   normalizeGithubRepository,
   rewriteMissingReadmeLinks,
+  sanitizeReadmeForTypedoc,
 } from '../scripts/lib/typedoc-readme.mjs'
 
 const validEntry = {
@@ -163,4 +164,24 @@ test('repository URLs normalize from common npm forms', () => {
     () => normalizeGithubRepository('https://gitlab.com/example/repo'),
     /只支持托管在 GitHub/,
   )
+})
+
+test('TypeDoc README sanitizer removes decorative emoji and repairs TOC fragments', () => {
+  const input = [
+    '# 📚 目录',
+    '- [✨ 特性](#-特性)',
+    '- [⚠️ 注意](#️-注意)',
+    '<a href="#-api-支持">API 支持</a>',
+    '# ✨ 特性',
+    '```md',
+    '# 🚀 code block stays unchanged',
+    '```',
+  ].join('\n')
+  const output = sanitizeReadmeForTypedoc(input)
+  assert.match(output, /^# 目录$/m)
+  assert.match(output, /\[特性\]\(#特性\)/)
+  assert.match(output, /\[注意\]\(#注意\)/)
+  assert.match(output, /<a href="#api-支持">API 支持<\/a>/)
+  assert.match(output, /^# 特性$/m)
+  assert.match(output, /^# 🚀 code block stays unchanged$/m)
 })

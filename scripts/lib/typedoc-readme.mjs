@@ -1,6 +1,43 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+/**
+ * TypeDoc's Markdown renderer keeps emoji in heading ids while its generated
+ * navigation strips them. Normalize prose to emoji-free text so heading ids,
+ * hand-written TOC links, and generated navigation all agree.
+ */
+export function sanitizeReadmeForTypedoc(markdown) {
+  const output = []
+  let fence = null
+  for (const line of markdown.replaceAll('\r\n', '\n').split('\n')) {
+    const opening = line.trimStart().match(/^(`{3,}|~{3,})/)
+    if (opening) {
+      const marker = opening[1][0]
+      const length = opening[1].length
+      if (!fence) fence = { marker, length }
+      else if (marker === fence.marker && length >= fence.length) fence = null
+      output.push(line)
+      continue
+    }
+    if (fence) {
+      output.push(line)
+      continue
+    }
+
+    let prose = line.replace(
+      /(?:[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200D])+[ \t]?/gu,
+      '',
+    )
+    // After emoji removal, fragments that previously began with an emoji now
+    // begin with the separator hyphen. Heading slugs no longer contain it.
+    prose = prose
+      .replace(/\]\(#-([^)\n]+)\)/g, '](#$1)')
+      .replace(/(href=["'])#-([^"'\n]+)(["'])/gi, '$1#$2$3')
+    output.push(prose)
+  }
+  return output.join('\n')
+}
+
 export function normalizeGithubRepository(repository) {
   const raw =
     typeof repository === 'string' ? repository : repository?.url
@@ -120,12 +157,13 @@ export function rewriteReadmeIfNeeded(packageDir) {
     fs.readFileSync(path.join(packageDir, 'package.json'), 'utf8'),
   )
   const original = fs.readFileSync(readmePath, 'utf8')
-  const { markdown, rewrites } = rewriteMissingReadmeLinks(original, {
+  const sanitized = sanitizeReadmeForTypedoc(original)
+  const { markdown, rewrites } = rewriteMissingReadmeLinks(sanitized, {
     packageDir,
     repositoryUrl: manifest.repository,
     ref: manifest.gitHead,
   })
-  if (rewrites.length > 0) {
+  if (markdown !== original) {
     fs.writeFileSync(readmePath, markdown)
   }
   return { readmePath, rewrites }
