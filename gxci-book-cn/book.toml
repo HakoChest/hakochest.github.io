@@ -1,6 +1,6 @@
 [book]
 authors = ["HakoChest"]
-language = "en"
+language = "zh-CN"
 multilingual = false
 src = "src"
 

@@ -1,6 +1,6 @@
 [book]
 authors = ["HakoChest"]
-language = "en"
+language = "zh-CN"
 multilingual = false
 src = "src"
 
@@ -13,4 +13,3 @@ additional-css = ["theme/pagetoc.css"]
 additional-js  = ["theme/pagetoc.js","theme/mermaid.min.js", "theme/mermaid-init.js"]
 site-url = "/vielpork-cn/"
 use-site-url-as-root = true
-
