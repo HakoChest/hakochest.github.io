@@ -11,7 +11,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
+    "build:typedoc": "node scripts/generate-typedoc.mjs",
     "preview": "vite preview"
+  },
+  "overrides": {
+    "typedoc": {
+      "minimatch": "^11.0.18"
+    }
   },
   "dependencies": {
     "vue": "^3.5.48"
@@ -22,6 +28,7 @@
     "prettier": "^3.10.3",
     "rollup-plugin-visualizer": "^7.3.0",
     "tailwindcss": "^4.3.5",
+    "typedoc": "0.28.20",
     "typescript": "~5.9.3",
     "vite": "^8.4.4",
     "vue-tsc": "^3.4.3"
