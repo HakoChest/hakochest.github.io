@@ -116,9 +116,13 @@ test('validation rejects duplicate packages and deployment paths', () => {
 })
 
 test('resolveInside refuses traversal', () => {
-  assert.throws(() => resolveInside('C:\\site', '..\\outside'), /escapes/)
-  assert.throws(() => resolveInside('/site', '/outside'), /escapes/)
-  assert.equal(resolveInside('/site', 'api/docs'), path.resolve('/site', 'api/docs'))
+  const root = path.resolve('fixture-root')
+  assert.throws(() => resolveInside(root, path.join('..', 'outside')), /escapes/)
+  assert.throws(() => resolveInside(root, path.resolve('..', 'outside')), /escapes/)
+  assert.equal(
+    resolveInside(root, path.join('api', 'docs')),
+    path.join(root, 'api', 'docs'),
+  )
 })
 
 test('README rewrite only changes missing local non-image links', () => {
