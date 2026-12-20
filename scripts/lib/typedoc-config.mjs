@@ -2,7 +2,6 @@ import path from 'node:path'
 
 const ALLOWED_KEYS = new Set([
   'package',
-  'version',
   'deployPath',
   'entryPoints',
   'description',
@@ -85,15 +84,10 @@ export function validateTypedocConfig(value) {
       }
     }
 
-    const { package: packageName, version, deployPath, entryPoints, description } =
-      raw
+    const { package: packageName, deployPath, entryPoints, description } = raw
 
     if (typeof packageName !== 'string' || !PACKAGE_NAME.test(packageName)) {
       errors.push(`${label}: package 不是有效的 npm 包名`)
-    }
-
-    if (!isExactVersion(version)) {
-      errors.push(`${label}: version 必须是精确的 semver 版本（不能是范围或 latest）`)
     }
 
     let normalizedDeployPath = ''
@@ -162,7 +156,6 @@ export function validateTypedocConfig(value) {
 
     return {
       package: packageName,
-      version,
       deployPath: normalizedDeployPath,
       entryPoints: normalizedEntryPoints,
       description: description ?? '',
@@ -174,6 +167,26 @@ export function validateTypedocConfig(value) {
   }
 
   return items
+}
+
+/**
+ * Attach the exact versions from typedoc/package.json to validated entries.
+ * Keeping versions in the npm manifest lets Dependabot update the manifest and
+ * lockfile together while typedoc-config.json stays focused on paths.
+ */
+export function attachPackageVersions(config, dependencies) {
+  const errors = []
+  const withVersions = config.map((item, index) => {
+    const version = dependencies?.[item.package]
+    if (!isExactVersion(version)) {
+      errors.push(
+        `[${index}] ${item.package}: typedoc/package.json 的 dependencies 必须精确固定 semver，实际为 ${JSON.stringify(version)}`,
+      )
+    }
+    return { ...item, version }
+  })
+  if (errors.length > 0) throw new TypedocConfigError(errors)
+  return withVersions
 }
 
 export function formatPackageSpec(item) {
