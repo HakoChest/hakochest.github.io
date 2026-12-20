@@ -19,7 +19,9 @@
     "verify:content": "node scripts/verify-content.mjs",
     "verify:site": "node scripts/verify-site.mjs",
     "verify": "node scripts/verify-content.mjs && node scripts/verify-site.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "typedoc:check": "node scripts/check-typedoc-updates.mjs",
+    "typedoc:update": "node scripts/check-typedoc-updates.mjs --write"
   },
   "overrides": {
     "typedoc": {

@@ -25,6 +25,10 @@ export class TypedocConfigError extends Error {
   }
 }
 
+export function isExactVersion(value) {
+  return typeof value === 'string' && EXACT_VERSION.test(value)
+}
+
 function isPlainObject(value) {
   return (
     value !== null &&
@@ -88,7 +92,7 @@ export function validateTypedocConfig(value) {
       errors.push(`${label}: package 不是有效的 npm 包名`)
     }
 
-    if (typeof version !== 'string' || !EXACT_VERSION.test(version)) {
+    if (!isExactVersion(version)) {
       errors.push(`${label}: version 必须是精确的 semver 版本（不能是范围或 latest）`)
     }
 
