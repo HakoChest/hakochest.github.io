@@ -4,6 +4,7 @@ import path from 'node:path'
 import test from 'node:test'
 import {
   formatPackageSpec,
+  isExactVersion,
   resolveInside,
   validateTypedocConfig,
   TypedocConfigError,
@@ -28,12 +29,14 @@ test('project config is valid and pins both package versions', () => {
   const items = validateTypedocConfig(config)
   assert.equal(items.length, 2)
   assert.deepEqual(
-    items.map(formatPackageSpec),
+    items.map((item) => item.package),
     [
-      '@osynicite/osynic-osuapi@0.1.11',
-      '@osynicite/osynic-osudb@0.1.6',
+      '@osynicite/osynic-osuapi',
+      '@osynicite/osynic-osudb',
     ],
   )
+  assert.ok(items.every((item) => isExactVersion(item.version)))
+  assert.match(formatPackageSpec(items[0]), /^@osynicite\/osynic-osuapi@/)
   assert.deepEqual(items[0].entryPoints, ['osynic_osuapi.d.ts'])
 })
 

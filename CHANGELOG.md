@@ -4,7 +4,8 @@
 
 ### Added
 
-- 新增 Node 内置单测、内容 SLOP 规则校验、构建产物链接与锚点校验、Playwright 桌面/移动冒烟；`npm test` 共 22 项单测，`npm run verify` 校验全部 HTML 与文档入口（[#7](https://github.com/HakoChest/hakochest.github.io/issues/7)）。
+- 新增 Node 内置单测、内容 SLOP 规则校验、构建产物链接与锚点校验、Playwright 桌面/移动冒烟；`npm test` 28 项单测，`npm run verify` 校验全部 HTML 与文档入口（[#7](https://github.com/HakoChest/hakochest.github.io/issues/7)）。
+- 新增 TypeDoc 上游版本自动检测与更新：每日/手动查询 npm `latest`，只更新 `typedoc-config.json` 的精确版本，在 `chore/typedoc-updates` 分支开 PR，显式触发同一套分支 CI 并把结果评论到 PR；合并后由 `main` 自动生成并部署（[#18](https://github.com/HakoChest/hakochest.github.io/issues/18)）。
 - 新增统一 CI：Node 20.19 兼容性矩阵、固定 mdBook 工具链、依赖审计、完整构建/校验、浏览器测试与验证后 `gh-pages` 部署（[#6](https://github.com/HakoChest/hakochest.github.io/issues/6)）。
 - 新增中文 README、[AGENTS.md](AGENTS.md)、[CONTRIBUTING.md](CONTRIBUTING.md)、Issue 表单、PR 模板、Dependabot 配置与 `.gitattributes`（[#8](https://github.com/HakoChest/hakochest.github.io/issues/8)）。
 
