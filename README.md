@@ -68,7 +68,7 @@ npm run test:e2e
 
 ## TypeDoc 自动更新
 
-两个外部 API 文档包的精确版本固定在 `typedoc/package.json`，并由 `typedoc/package-lock.json` 锁定；`typedoc-config.json` 只声明包名、入口与部署路径。`.github/dependabot.yml` 对 `/typedoc` 每日检查，把 `@osynicite/*` 的版本更新分组为一个 Dependabot PR，同时修改 manifest 与 lockfile。
+两个外部 API 文档包的精确版本固定在 `typedoc/package.json`，并由 `typedoc/package-lock.json` 锁定；`typedoc-config.json` 只声明包名、入口与部署路径。`.github/dependabot.yml` 对 `/typedoc` 每日检查，把 `@osynicite/*` 的版本更新分组为一个 Dependabot PR，同时修改 manifest 与 lockfile。该条目通过 `cooldown.exclude` 跳过默认 3 天的版本冷却，因此刚发布的版本也会立即进入检测；根依赖仍保留各自策略。
 
 Dependabot PR 会正常触发 `ci.yml` 的最低 Node 兼容性、完整构建、内容/站点校验和 Chromium 冒烟；合并到 `main` 后，流水线会用新版本重新生成 TypeDoc，全部校验通过后自动部署 `gh-pages`。PR 不会自动合并。
 
