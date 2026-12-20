@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import {
+  attachPackageVersions,
   formatPackageSpec,
   isExactVersion,
   resolveInside,
@@ -17,14 +18,16 @@ import {
 
 const validEntry = {
   package: '@example/docs',
-  version: '1.2.3',
   deployPath: 'example-docs',
   entryPoints: ['./index.d.ts'],
 }
 
-test('project config is valid and pins both package versions', () => {
+test('project config is valid and versions come from the dedicated manifest', () => {
   const config = JSON.parse(
     fs.readFileSync(path.resolve('typedoc-config.json'), 'utf8'),
+  )
+  const manifest = JSON.parse(
+    fs.readFileSync(path.resolve('typedoc/package.json'), 'utf8'),
   )
   const items = validateTypedocConfig(config)
   assert.equal(items.length, 2)
@@ -35,9 +38,40 @@ test('project config is valid and pins both package versions', () => {
       '@osynicite/osynic-osudb',
     ],
   )
-  assert.ok(items.every((item) => isExactVersion(item.version)))
-  assert.match(formatPackageSpec(items[0]), /^@osynicite\/osynic-osuapi@/)
+  const withVersions = attachPackageVersions(items, manifest.dependencies)
+  assert.ok(withVersions.every((item) => isExactVersion(item.version)))
+  assert.match(formatPackageSpec(withVersions[0]), /^@osynicite\/osynic-osuapi@/)
+  assert.equal(
+    formatPackageSpec(withVersions[1]),
+    `@osynicite/osynic-osudb@${manifest.dependencies['@osynicite/osynic-osudb']}`,
+  )
   assert.deepEqual(items[0].entryPoints, ['osynic_osuapi.d.ts'])
+})
+
+test('package versions are attached from exact manifest dependencies without mutation', () => {
+  const dependencies = {
+    '@example/docs': '1.2.3',
+    '@example/db': '0.4.0',
+  }
+  const items = [
+    { ...validEntry },
+    { ...validEntry, package: '@example/db', deployPath: 'example-db' },
+  ]
+  const withVersions = attachPackageVersions(items, dependencies)
+  assert.deepEqual(
+    withVersions.map(formatPackageSpec),
+    ['@example/docs@1.2.3', '@example/db@0.4.0'],
+  )
+  assert.equal('version' in items[0], false)
+  assert.throws(
+    () =>
+      attachPackageVersions(items, {
+        '@example/docs': '^1.2.3',
+        '@example/db': '0.4.0',
+      }),
+    /必须精确固定 semver/,
+  )
+  assert.throws(() => attachPackageVersions(items, {}), /必须精确固定 semver/)
 })
 
 test('validation normalizes safe relative entry points and deploy paths', () => {
@@ -59,10 +93,10 @@ test('validation rejects empty and non-array configs', () => {
   }
 })
 
-test('validation rejects missing fields and a floating version', () => {
+test('validation rejects missing fields and a moved version field', () => {
   assert.throws(
-    () => validateTypedocConfig([{ ...validEntry, version: 'latest' }]),
-    /精确的 semver/,
+    () => validateTypedocConfig([{ ...validEntry, version: '1.2.3' }]),
+    /未知字段 "version"/,
   )
   assert.throws(
     () => validateTypedocConfig([{ ...validEntry, entryPoints: [] }]),

@@ -7,6 +7,7 @@ import process from 'node:process'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import {
+  attachPackageVersions,
   formatPackageSpec,
   resolveInside,
   resolvePackageDir,
@@ -92,8 +93,8 @@ function assertFile(filePath, label) {
 }
 
 /**
- * Install pinned npm packages in an isolated directory, generate every
- * TypeDoc site, then copy only the completed outputs into `outDir`.
+ * Install the locked typedoc/ manifest, generate every TypeDoc site, then
+ * copy only the completed outputs into `outDir`.
  */
 export function generateTypedoc(options = {}) {
   const repoRoot = path.resolve(options.repoRoot ?? defaultRepoRoot)
@@ -104,47 +105,57 @@ export function generateTypedoc(options = {}) {
   const typedocBin = path.resolve(
     options.typedocBin ?? path.join(repoRoot, 'node_modules', 'typedoc', 'bin', 'typedoc'),
   )
+  const packagesDir = path.join(repoRoot, 'typedoc')
+  const packagesManifestPath = path.join(packagesDir, 'package.json')
   const npmCli = options.npmCli ?? findNpmCli()
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS
   const log = options.log ?? ((message) => console.log(message))
 
   const rawConfig = JSON.parse(fs.readFileSync(configPath, 'utf8'))
-  const config = validateTypedocConfig(rawConfig)
+  const baseConfig = validateTypedocConfig(rawConfig)
+  const packagesManifest = JSON.parse(fs.readFileSync(packagesManifestPath, 'utf8'))
+  const config = attachPackageVersions(baseConfig, packagesManifest.dependencies)
   assertFile(npmCli, 'npm CLI')
   assertFile(typedocBin, '本地 TypeDoc 可执行文件')
 
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'hakochest-typedoc-'))
   const stagingRoot = path.join(tempRoot, 'site')
-  const nodeModulesDir = path.join(tempRoot, 'node_modules')
+  const installedNodeModulesDir = path.join(packagesDir, 'node_modules')
+  const workingNodeModulesDir = path.join(tempRoot, 'node_modules')
   fs.mkdirSync(stagingRoot, { recursive: true })
 
   try {
     const packageSpecs = config.map(formatPackageSpec)
-    log(`正在临时目录安装固定版本：${packageSpecs.join(', ')}`)
+    log(`正在使用 typedoc/package-lock.json 安装固定版本：${packageSpecs.join(', ')}`)
     runNodeCli(
       npmCli,
       [
-        'install',
+        'ci',
         '--prefix',
-        tempRoot,
-        '--no-save',
-        '--no-package-lock',
+        packagesDir,
         '--ignore-scripts',
         '--no-audit',
         '--no-fund',
-        ...packageSpecs,
       ],
-      { cwd: tempRoot, timeoutMs },
+      { cwd: repoRoot, timeoutMs },
     )
 
     for (const [index, item] of config.entries()) {
       log(`\n=== [${index + 1}/${config.length}] ${formatPackageSpec(item)} ===`)
-      const packageDir = resolvePackageDir(nodeModulesDir, item.package)
-      if (!fs.existsSync(packageDir)) {
+      const packageDir = resolvePackageDir(workingNodeModulesDir, item.package)
+      const installedPackageDir = resolvePackageDir(
+        installedNodeModulesDir,
+        item.package,
+      )
+      if (!fs.existsSync(installedPackageDir)) {
         throw new Error(
-          `npm 未安装预期的包目录: ${item.package} (${packageDir})`,
+          `npm 未安装预期的包目录: ${item.package} (${installedPackageDir})`,
         )
       }
+      // Run TypeDoc outside the repository so it cannot pick up the root
+      // tsconfig.json, and sanitize only this isolated copy of the README.
+      fs.mkdirSync(path.dirname(packageDir), { recursive: true })
+      fs.cpSync(installedPackageDir, packageDir, { recursive: true })
 
       const entryPoints = item.entryPoints.map((entryPoint) => {
         const absoluteEntry = resolveInside(packageDir, entryPoint)

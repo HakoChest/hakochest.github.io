@@ -1,14 +1,12 @@
 [
   {
     "package": "@osynicite/osynic-osuapi",
-    "version": "0.1.11",
     "deployPath": "osynic-osuapi",
     "entryPoints": ["./osynic_osuapi.d.ts"],
     "description": "Osynic OSU API TypeScript Definitions"
   },
   {
     "package": "@osynicite/osynic-osudb",
-    "version": "0.1.6",
     "deployPath": "osynic-osudb",
     "entryPoints": ["./osynic_osudb.d.ts"],
     "description": "Osynic osu!.db TypeScript Definitions"

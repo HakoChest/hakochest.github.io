@@ -15,6 +15,18 @@ updates:
     commit-message:
       prefix: chore(deps)
 
+  - package-ecosystem: npm
+    directory: /typedoc
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 5
+    groups:
+      typedoc-api-docs:
+        patterns:
+          - '@osynicite/*'
+    commit-message:
+      prefix: chore(typedoc)
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

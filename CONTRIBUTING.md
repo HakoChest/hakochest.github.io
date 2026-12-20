@@ -50,7 +50,7 @@ npm run verify:content
 - 新增页面先确认内容来自可核实的来源，不写占位标题、无依据的性能承诺、装饰性 emoji 或空泛的“完成清单”。
 - 中文书保持 `language = "zh-CN"`，英文书保持 `en`；中英文修改尽量同一次 PR 完成。`site-url` 必须与首页卡片及 `scripts/lib/site-model.mjs` 的 `outputDir` 一致。
 - 快捷键、命令与版本号以本仓库脚本/README 为准；改动 mdBook 版本时同时更新 `scripts/lib/site-model.mjs`、README、AGENTS、CONTRIBUTING、CHANGELOG 与 workflow 缓存/安装命令。
-- TypeDoc 的包通过 `typedoc-config.json` 精确固定版本；本地可用 `npm run typedoc:check` 查看 npm 新版本并用 `npm run typedoc:update` 写回。不要在其它文档硬编码这些版本号，也不要提交生成的 `site/` 或 `book/`。
+- TypeDoc 的包名、入口与路径在 `typedoc-config.json`，精确版本在 `typedoc/package.json` 并由 `typedoc/package-lock.json` 锁定；Dependabot 每日检查 `/typedoc` 并开 PR。手动升级用 `npm install --prefix typedoc --save-exact <package>@<version>`，不要在其它文档硬编码这些版本号，也不要提交生成的 `site/` 或 `book/`。
 
 ## 报告 Issue
 
@@ -61,12 +61,12 @@ npm run verify:content
 - 一个 PR 聚焦一个主题；在正文写 `Fixes #<issue>` 或 `Refs #<issue>`。
 - 说明行为/兼容性变化、是否有意改变 UI 或文档事实，并列出实际运行过的验证命令与结果。
 - 等待 `Node 20.19 compatibility` 与 `Build, verify, and browser smoke` 两个 job 通过；PR 不触发部署。
-- `chore/typedoc-updates` 由 `.github/workflows/typedoc-update.yml` 维护：该 workflow 会显式触发同一套分支 CI 并在 PR 评论 run 链接。审阅自动 PR 时重点看版本跨度、上游发布说明与分支 CI 结果，不要手工把无关提交推入该分支。
+- Dependabot 的 TypeDoc PR 会同时更新 `typedoc/package.json` 与 `typedoc/package-lock.json` 并正常触发 CI；审阅时重点看版本跨度、上游发布说明和 `Node 20.19 compatibility` / `Build, verify, and browser smoke` 结果，不要手写 lockfile 或自动合并。
 - 只有 `main` 的受信任 push（或手动触发且 ref 为 `main`）会进入部署 job；部署成功后检查 `gh-pages` 顶提交与线上入口。
 
 ## 发布流程
 
-本仓库没有 npm 发布或版本标签流程；站点由 `.github/workflows/ci.yml` 自动发布到 `gh-pages` 分支，GitHub Pages 从该分支提供静态文件。不要手改 `gh-pages` 或绕过验证直接推送构建产物。TypeDoc 上游版本由 `.github/workflows/typedoc-update.yml` 每日检测并开 PR（也可手动触发），只有合并到 `main` 后才会重新生成并部署；合并前必须确认分支 CI 成功。
+本仓库没有 npm 发布或版本标签流程；站点由 `.github/workflows/ci.yml` 自动发布到 `gh-pages` 分支，GitHub Pages 从该分支提供静态文件。不要手改 `gh-pages` 或绕过验证直接推送构建产物。TypeDoc 上游包由 Dependabot 每日检查 `/typedoc` 并开 PR（也可通过 GitHub 的按需 Dependabot API 触发），只有合并到 `main` 后才会重新生成并部署；合并前必须确认 PR CI 成功。
 
 ## 代码风格
 

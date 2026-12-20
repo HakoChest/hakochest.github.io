@@ -1,0 +1,9 @@
+{
+  "name": "hakochest-typedoc-packages",
+  "private": true,
+  "description": "Pinned npm packages used as TypeDoc inputs",
+  "dependencies": {
+    "@osynicite/osynic-osudb": "0.1.6",
+    "@osynicite/osynic-osuapi": "0.1.11"
+  }
+}
