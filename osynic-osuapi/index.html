@@ -1,0 +1,124 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@osynicite/osynic-osuapi</title><meta name="description" content="Documentation for @osynicite/osynic-osuapi"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">@osynicite/osynic-osuapi</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<h1>@osynicite/osynic-osuapi</h1></div>
+<div class="tsd-panel tsd-typography"><h1 id="osynic-osuapi-for-webassembly" class="tsd-anchor-link">Osynic Osuapi for WebAssembly<a href="#osynic-osuapi-for-webassembly" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p><a href="https://www.npmjs.com/package/@osynicite/osynic-osuapi"><img src="https://img.shields.io/npm/v/@osynicite/osynic-osuapi" alt="npm"></a>
+<a href="https://github.com/Osynicite/osynic_osuapi/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"></a></p>
+<p><a href="https://github.com/Osynicite/osynic_osuapi/blob/HEAD/README_EN.md">English</a> · 中文 · <a href="https://github.com/Osynicite/osynic_osuapi/blob/HEAD/README.md">Rust 文档</a></p>
+<p>这是 <code>osynic_osuapi</code> 的 WebAssembly 绑定。它通过 <code>gloo-net</code> 在浏览器中调用 osu! API v1 / v2；
+浏览器受 CORS 限制，必须给 client 设置一个转发到 <code>https://osu.ppy.sh</code> 的代理前缀。</p>
+<h2 id="能力" class="tsd-anchor-link">能力<a href="#能力" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>导出 / 类</th>
+<th>输入</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OsynicOsuApiV1GlooClient</code></td>
+<td>API key</td>
+<td><code>getBeatmaps</code>、<code>getUser</code> 等方法返回 Promise</td>
+</tr>
+<tr>
+<td><code>OsynicOsuApiV2GlooClient</code></td>
+<td><code>OToken</code> 对象</td>
+<td>OAuth、beatmaps、users 等方法返回 Promise</td>
+</tr>
+<tr>
+<td><code>toObject()</code></td>
+<td>无</td>
+<td>client 状态：<code>api_key</code>/<code>proxy_url</code>，或 <code>o_token</code>/<code>proxy_url</code></td>
+</tr>
+</tbody>
+</table>
+<p>方法直接挂在 wrapper 上，名称是 camelCase（如 <code>getUserByUsername</code>、<code>setProxyUrl</code>）；没有
+<code>client.oauth</code> / <code>client.users</code> 这样的命名空间。CI 只做 wasm32 编译与生成类型检查，不在浏览器里
+对线上 API 做集成测试；部分端点需要对应 OAuth scope 或账号权限。</p>
+<h2 id="安装" class="tsd-anchor-link">安装<a href="#安装" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-2">@osynicite/osynic-osuapi</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="使用" class="tsd-anchor-link">使用<a href="#使用" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="ts"><span class="hl-3">import</span><span class="hl-1"> { </span><span class="hl-4">OsynicOsuApiV2GlooClient</span><span class="hl-1"> } </span><span class="hl-3">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@osynicite/osynic-osuapi&#39;</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">client</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-0">OsynicOsuApiV2GlooClient</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-4">access_token:</span><span class="hl-1"> </span><span class="hl-2">&#39;YOUR_ACCESS_TOKEN&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">expires_in:</span><span class="hl-1"> </span><span class="hl-7">3600</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">refresh_token:</span><span class="hl-1"> </span><span class="hl-5">null</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">token_type:</span><span class="hl-1"> </span><span class="hl-2">&#39;Bearer&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">})</span><br/><span class="hl-4">client</span><span class="hl-1">.</span><span class="hl-0">setProxyUrl</span><span class="hl-1">(</span><span class="hl-2">&#39;https://your-cors-proxy.example/&#39;</span><span class="hl-1">)</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">user</span><span class="hl-1"> = </span><span class="hl-3">await</span><span class="hl-1"> </span><span class="hl-4">client</span><span class="hl-1">.</span><span class="hl-0">getUserByUsername</span><span class="hl-1">(</span><span class="hl-2">&#39;peppy&#39;</span><span class="hl-1">)</span><br/><span class="hl-4">console</span><span class="hl-1">.</span><span class="hl-0">log</span><span class="hl-1">(</span><span class="hl-4">user</span><span class="hl-1">.</span><span class="hl-4">username</span><span class="hl-1">, </span><span class="hl-4">user</span><span class="hl-1">.</span><span class="hl-4">id</span><span class="hl-1">)</span><br/><span class="hl-4">client</span><span class="hl-1">.</span><span class="hl-0">free</span><span class="hl-1">()</span>
+</code><button type="button">Copy</button></pre>
+
+<p>V1：</p>
+<pre><code class="ts"><span class="hl-3">import</span><span class="hl-1"> { </span><span class="hl-4">OsynicOsuApiV1GlooClient</span><span class="hl-1"> } </span><span class="hl-3">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@osynicite/osynic-osuapi&#39;</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">client</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-0">OsynicOsuApiV1GlooClient</span><span class="hl-1">(</span><span class="hl-2">&#39;YOUR_V1_API_KEY&#39;</span><span class="hl-1">)</span><br/><span class="hl-4">client</span><span class="hl-1">.</span><span class="hl-0">setProxyUrl</span><span class="hl-1">(</span><span class="hl-2">&#39;https://your-cors-proxy.example/&#39;</span><span class="hl-1">)</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">beatmaps</span><span class="hl-1"> = </span><span class="hl-3">await</span><span class="hl-1"> </span><span class="hl-4">client</span><span class="hl-1">.</span><span class="hl-0">getBeatmaps</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-4">hash:</span><span class="hl-1"> </span><span class="hl-2">&#39;69f77b0dfe67d288c1bf748f91ceb133&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">})</span><br/><span class="hl-4">console</span><span class="hl-1">.</span><span class="hl-0">log</span><span class="hl-1">(</span><span class="hl-4">beatmaps</span><span class="hl-1">.</span><span class="hl-4">length</span><span class="hl-1">)</span><br/><span class="hl-4">client</span><span class="hl-1">.</span><span class="hl-0">free</span><span class="hl-1">()</span>
+</code><button type="button">Copy</button></pre>
+
+<h3 id="获取或刷新-token" class="tsd-anchor-link">获取或刷新 token<a href="#获取或刷新-token" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p><code>OToken</code> 可以来自 <code>getTokenWithCode</code>、<code>getTokenWithoutCode</code> 或 <code>refreshToken</code>；token 会写回 client
+供后续调用使用。<code>client_secret</code> 对加载页面的人可见，不要在公开的浏览器应用里内置它，应在服务端
+完成 token 交换后把得到的 token 对象交给浏览器。</p>
+<pre><code class="ts"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">client</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-0">OsynicOsuApiV2GlooClient</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-4">access_token:</span><span class="hl-1"> </span><span class="hl-2">&#39;&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">expires_in:</span><span class="hl-1"> </span><span class="hl-7">0</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">refresh_token:</span><span class="hl-1"> </span><span class="hl-5">null</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">token_type:</span><span class="hl-1"> </span><span class="hl-2">&#39;&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">})</span><br/><span class="hl-4">client</span><span class="hl-1">.</span><span class="hl-0">setProxyUrl</span><span class="hl-1">(</span><span class="hl-2">&#39;https://your-cors-proxy.example/&#39;</span><span class="hl-1">)</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">token</span><span class="hl-1"> = </span><span class="hl-3">await</span><span class="hl-1"> </span><span class="hl-4">client</span><span class="hl-1">.</span><span class="hl-0">getTokenWithoutCode</span><span class="hl-1">(</span><br/><span class="hl-1">  </span><span class="hl-0">BigInt</span><span class="hl-1">(</span><span class="hl-2">&#39;YOUR_CLIENT_ID&#39;</span><span class="hl-1">),</span><br/><span class="hl-1">  </span><span class="hl-2">&#39;YOUR_CLIENT_SECRET&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">)</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">refreshed</span><span class="hl-1"> = </span><span class="hl-3">await</span><span class="hl-1"> </span><span class="hl-4">client</span><span class="hl-1">.</span><span class="hl-0">refreshToken</span><span class="hl-1">(</span><br/><span class="hl-1">  </span><span class="hl-0">BigInt</span><span class="hl-1">(</span><span class="hl-2">&#39;YOUR_CLIENT_ID&#39;</span><span class="hl-1">),</span><br/><span class="hl-1">  </span><span class="hl-2">&#39;YOUR_CLIENT_SECRET&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-5">undefined</span><span class="hl-1">,</span><br/><span class="hl-1">)</span><br/><span class="hl-4">console</span><span class="hl-1">.</span><span class="hl-0">log</span><span class="hl-1">(</span><span class="hl-4">token</span><span class="hl-1">.</span><span class="hl-4">token_type</span><span class="hl-1">, </span><span class="hl-4">refreshed</span><span class="hl-1">.</span><span class="hl-4">expires_in</span><span class="hl-1">)</span>
+</code><button type="button">Copy</button></pre>
+
+<p>没有自动刷新：请自行检查 <code>expires_in</code>，再调用 <code>refreshToken</code> 或重新认证。缺少 refresh token 时
+<code>refreshToken</code> 会抛出错误。</p>
+<h2 id="数据与类型约定" class="tsd-anchor-link">数据与类型约定<a href="#数据与类型约定" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li>TypeScript 类型由 <code>tsify</code> 生成：<code>Mode</code> 是 <code>&quot;osu&quot; | &quot;taiko&quot; | &quot;fruits&quot; | &quot;mania&quot;</code>，
+<code>RankingType</code> 是 <code>&quot;charts&quot; | &quot;country&quot; | &quot;performance&quot; | &quot;score&quot;</code>。</li>
+<li>Rust 的 <code>Option&lt;T&gt;</code> 字段表现为 <code>T | null</code>（键存在）；日期与时间戳是字符串，不是 <code>Date</code> 对象。</li>
+<li>返回的模型是普通 JavaScript 对象；<code>toObject()</code> 是导出 client 序列化状态的入口，包含凭据，不要
+打印日志。</li>
+<li>用完调用 <code>free()</code>（或使用 JavaScript 的 <code>using</code> 声明）。</li>
+<li>WASM 的 <code>download</code> 只检查请求状态并丢弃响应体，没有浏览器下载辅助。</li>
+</ul>
+<h2 id="从源码构建" class="tsd-anchor-link">从源码构建<a href="#从源码构建" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="bash"><span class="hl-0">cd</span><span class="hl-1"> </span><span class="hl-2">wasm</span><br/><span class="hl-0">wasm-pack</span><span class="hl-1"> </span><span class="hl-2">build</span><span class="hl-1"> </span><span class="hl-5">--release</span><span class="hl-1"> </span><span class="hl-5">--target</span><span class="hl-1"> </span><span class="hl-2">bundler</span><span class="hl-1"> </span><span class="hl-5">--out-dir</span><span class="hl-1"> </span><span class="hl-2">pkg</span><span class="hl-1"> </span><span class="hl-5">--scope</span><span class="hl-1"> </span><span class="hl-2">osynicite</span>
+</code><button type="button">Copy</button></pre>
+
+<p><code>wasm/pkg/</code> 是忽略的生成目录，不要提交或手工修改。<code>wasm/examples/</code> 使用 <code>file:../pkg</code>；构建好
+<code>pkg</code> 后在 <code>wasm/examples</code> 运行 <code>npm ci &amp;&amp; npm run build</code>。</p>
+<h2 id="相关链接" class="tsd-anchor-link">相关链接<a href="#相关链接" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><a href="https://github.com/Osynicite/osynic_osuapi/blob/HEAD/README.md">Rust 文档</a></li>
+<li><a href="https://github.com/Osynicite/osynic_osuapi/blob/HEAD/README_EN.md">English README</a></li>
+<li><a href="https://github.com/Osynicite/osynic_osuapi/blob/HEAD/CONTRIBUTING.md">贡献指南</a></li>
+<li><a href="https://github.com/Osynicite/osynic_osuapi/blob/HEAD/CHANGELOG.md">变更记录</a></li>
+<li><a href="https://osu.ppy.sh/docs/index.html">osu! API 文档</a></li>
+</ul>
+<p>本项目以 <a href="https://github.com/Osynicite/osynic_osuapi/blob/HEAD/LICENSE">MIT License</a> 开源。</p>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#osynic-osuapi-for-webassembly"><span>Osynic <wbr/>Osuapi for <wbr/>Web<wbr/>Assembly</span></a>
+<ul>
+<li><a href="#能力"><span>能力</span></a></li>
+<li><a href="#安装"><span>安装</span></a></li>
+<li><a href="#使用"><span>使用</span></a></li>
+<li>
+<ul>
+<li><a href="#获取或刷新-token"><span>获取或刷新 token</span></a></li></ul></li>
+<li><a href="#数据与类型约定"><span>数据与类型约定</span></a></li>
+<li><a href="#从源码构建"><span>从源码构建</span></a></li>
+<li><a href="#相关链接"><span>相关链接</span></a></li></ul></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="modules.html">@osynicite/osynic-osuapi</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

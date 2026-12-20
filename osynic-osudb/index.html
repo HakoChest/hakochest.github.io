@@ -1,0 +1,133 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@osynicite/osynic-osudb</title><meta name="description" content="Documentation for @osynicite/osynic-osudb"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">@osynicite/osynic-osudb</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<h1>@osynicite/osynic-osudb</h1></div>
+<div class="tsd-panel tsd-typography"><h1 id="osynic-osudb-for-webassembly" class="tsd-anchor-link">Osynic Osudb for WebAssembly<a href="#osynic-osudb-for-webassembly" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p><a href="https://www.npmjs.com/package/@osynicite/osynic-osudb"><img src="https://img.shields.io/npm/v/@osynicite/osynic-osudb" alt="npm"></a>
+<a href="https://www.npmjs.com/package/@osynicite/osynic-osudb"><img src="https://img.shields.io/npm/dm/@osynicite/osynic-osudb" alt="npm downloads"></a>
+<a href="https://github.com/Osynicite/osynic_osudb/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"></a></p>
+<p><a href="https://github.com/Osynicite/osynic_osudb/blob/HEAD/README_EN.md">English</a> · 中文 · <a href="https://github.com/Osynicite/osynic_osudb/blob/HEAD/README.md">Rust 文档</a></p>
+<p>这是 <code>osynic_osudb</code> 的 WebAssembly 绑定。当前绑定只负责<strong>解析</strong>，不会写入数据库。</p>
+<h2 id="能力" class="tsd-anchor-link">能力<a href="#能力" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>类</th>
+<th>输入</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OsuDB</code></td>
+<td><code>osu!.db</code> 字节</td>
+<td><code>version</code>、<code>player_name</code>、<code>beatmaps</code> 等</td>
+</tr>
+<tr>
+<td><code>ScoresDB</code></td>
+<td><code>scores.db</code> 字节</td>
+<td><code>version</code>、<code>beatmaps: Scores[]</code></td>
+</tr>
+<tr>
+<td><code>CollectionDB</code></td>
+<td><code>collection.db</code> 字节</td>
+<td><code>version</code>、<code>collections: Collection[]</code></td>
+</tr>
+<tr>
+<td><code>getVersionConstants()</code></td>
+<td>无</td>
+<td>包名、版本、描述</td>
+</tr>
+</tbody>
+</table>
+<p>独立 <code>.osr</code> 回放在 Rust API 中支持，但目前没有对应的 WASM 类，也没有写入接口。
+当前生成的包面向支持静态 <code>*.wasm</code> 导入的 bundler（例如 Vite），不支持在没有
+WASM 加载器的 Node.js 环境中直接 <code>import</code>。</p>
+<h2 id="安装" class="tsd-anchor-link">安装<a href="#安装" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-2">@osynicite/osynic-osudb</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="使用" class="tsd-anchor-link">使用<a href="#使用" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="ts"><span class="hl-3">import</span><span class="hl-1"> { </span><span class="hl-4">CollectionDB</span><span class="hl-1">, </span><span class="hl-4">OsuDB</span><span class="hl-1"> } </span><span class="hl-3">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@osynicite/osynic-osudb&#39;</span><span class="hl-1">;</span><br/><span class="hl-3">import</span><span class="hl-1"> </span><span class="hl-3">type</span><span class="hl-1"> { </span><span class="hl-4">OsuDB</span><span class="hl-1"> </span><span class="hl-3">as</span><span class="hl-1"> </span><span class="hl-4">OsuDBData</span><span class="hl-1"> } </span><span class="hl-3">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@osynicite/osynic-osudb&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-5">async</span><span class="hl-1"> </span><span class="hl-5">function</span><span class="hl-1"> </span><span class="hl-0">readOsuDb</span><span class="hl-1">(</span><span class="hl-4">file</span><span class="hl-1">: </span><span class="hl-6">File</span><span class="hl-1">) {</span><br/><span class="hl-1">  </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-7">bytes</span><span class="hl-1"> = </span><span class="hl-5">new</span><span class="hl-1"> </span><span class="hl-0">Uint8Array</span><span class="hl-1">(</span><span class="hl-3">await</span><span class="hl-1"> </span><span class="hl-4">file</span><span class="hl-1">.</span><span class="hl-0">arrayBuffer</span><span class="hl-1">());</span><br/><span class="hl-1">  </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-7">parsed</span><span class="hl-1"> = </span><span class="hl-4">OsuDB</span><span class="hl-1">.</span><span class="hl-0">fromUint8Array</span><span class="hl-1">(</span><span class="hl-4">bytes</span><span class="hl-1">); </span><span class="hl-8">// 或 new OsuDB(bytes)</span><br/><br/><span class="hl-1">  </span><span class="hl-3">try</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-7">data</span><span class="hl-1"> = </span><span class="hl-4">parsed</span><span class="hl-1">.</span><span class="hl-0">toObject</span><span class="hl-1">() </span><span class="hl-3">as</span><span class="hl-1"> </span><span class="hl-6">OsuDBData</span><span class="hl-1">;</span><br/><span class="hl-1">    </span><span class="hl-4">console</span><span class="hl-1">.</span><span class="hl-0">log</span><span class="hl-1">(</span><span class="hl-2">`version=</span><span class="hl-5">${</span><span class="hl-4">data</span><span class="hl-9">.</span><span class="hl-4">version</span><span class="hl-5">}</span><span class="hl-2">, beatmaps=</span><span class="hl-5">${</span><span class="hl-4">data</span><span class="hl-9">.</span><span class="hl-4">beatmaps</span><span class="hl-9">.</span><span class="hl-4">length</span><span class="hl-5">}</span><span class="hl-2">`</span><span class="hl-1">);</span><br/><br/><span class="hl-1">    </span><span class="hl-3">for</span><span class="hl-1"> (</span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-7">beatmap</span><span class="hl-1"> </span><span class="hl-5">of</span><span class="hl-1"> </span><span class="hl-4">data</span><span class="hl-1">.</span><span class="hl-4">beatmaps</span><span class="hl-1">.</span><span class="hl-0">slice</span><span class="hl-1">(</span><span class="hl-10">0</span><span class="hl-1">, </span><span class="hl-10">3</span><span class="hl-1">)) {</span><br/><span class="hl-1">      </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-7">artist</span><span class="hl-1"> = </span><span class="hl-4">beatmap</span><span class="hl-1">.</span><span class="hl-4">artist_unicode</span><span class="hl-1"> ?? </span><span class="hl-4">beatmap</span><span class="hl-1">.</span><span class="hl-4">artist_ascii</span><span class="hl-1"> ?? </span><span class="hl-2">&#39;Unknown&#39;</span><span class="hl-1">;</span><br/><span class="hl-1">      </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-7">title</span><span class="hl-1"> = </span><span class="hl-4">beatmap</span><span class="hl-1">.</span><span class="hl-4">title_unicode</span><span class="hl-1"> ?? </span><span class="hl-4">beatmap</span><span class="hl-1">.</span><span class="hl-4">title_ascii</span><span class="hl-1"> ?? </span><span class="hl-2">&#39;Unknown&#39;</span><span class="hl-1">;</span><br/><span class="hl-1">      </span><span class="hl-4">console</span><span class="hl-1">.</span><span class="hl-0">log</span><span class="hl-1">(</span><span class="hl-2">`</span><span class="hl-5">${</span><span class="hl-4">artist</span><span class="hl-5">}</span><span class="hl-2"> - </span><span class="hl-5">${</span><span class="hl-4">title</span><span class="hl-5">}</span><span class="hl-2">`</span><span class="hl-1">, </span><span class="hl-4">beatmap</span><span class="hl-1">.</span><span class="hl-4">approach_rate</span><span class="hl-1">);</span><br/><span class="hl-1">    }</span><br/><span class="hl-1">  } </span><span class="hl-3">finally</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-4">parsed</span><span class="hl-1">.</span><span class="hl-0">free</span><span class="hl-1">(); </span><span class="hl-8">// 释放 WASM 线性内存中的对象</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-7">collections</span><span class="hl-1"> = </span><span class="hl-4">CollectionDB</span><span class="hl-1">.</span><span class="hl-0">fromUint8Array</span><span class="hl-1">(</span><span class="hl-4">bytes</span><span class="hl-1">);</span><br/><span class="hl-3">try</span><span class="hl-1"> {</span><br/><span class="hl-1">  </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-7">data</span><span class="hl-1"> = </span><span class="hl-4">collections</span><span class="hl-1">.</span><span class="hl-0">toObject</span><span class="hl-1">();</span><br/><span class="hl-1">  </span><span class="hl-4">console</span><span class="hl-1">.</span><span class="hl-0">log</span><span class="hl-1">(</span><span class="hl-4">data</span><span class="hl-1">.</span><span class="hl-4">collections</span><span class="hl-1">.</span><span class="hl-4">length</span><span class="hl-1">);</span><br/><span class="hl-1">} </span><span class="hl-3">finally</span><span class="hl-1"> {</span><br/><span class="hl-1">  </span><span class="hl-4">collections</span><span class="hl-1">.</span><span class="hl-0">free</span><span class="hl-1">();</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<p><code>ScoresDB</code> 同样通过 <code>fromUint8Array(bytes)</code> 或构造函数解析，再调用
+<code>toObject()</code>；其结果是 <code>{ version, beatmaps: [{ hash, scores: [...] }] }</code>，不是以哈希为键的对象。</p>
+<h3 id="数据与类型约定" class="tsd-anchor-link">数据与类型约定<a href="#数据与类型约定" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li><code>toObject()</code> 返回普通 JavaScript 对象，不是 Rust wrapper 的字段访问器。</li>
+<li>数据库中的时间字段序列化为 <strong>RFC 3339 字符串</strong>（例如
+<code>new Date(beatmap.last_modified)</code>）；可空时间字段为 <code>string | null</code>，不是 <code>Date</code>。</li>
+<li>成功构造的 wrapper 用完后应调用 <code>free()</code>；使用 <code>try/finally</code> 或 <code>using</code> 均可。</li>
+<li>解析失败会抛出 JavaScript 异常，消息中包含 <code>Failed to parse OsuDB</code> / <code>ScoresDB</code> /
+<code>CollectionDB</code> 以及底层错误。输入必须是完整的数据库字节；尾随数据和截断都会失败。</li>
+<li><code>getVersionConstants()</code> 返回包含 <code>name</code>、<code>version</code>、<code>description</code> 的 Map。</li>
+</ul>
+<h2 id="vite-配置参考" class="tsd-anchor-link">Vite 配置参考<a href="#vite-配置参考" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>如果 bundler 不会自动处理依赖中的 WASM，可使用：</p>
+<pre><code class="ts"><span class="hl-8">// vite.config.ts</span><br/><span class="hl-3">import</span><span class="hl-1"> { </span><span class="hl-4">defineConfig</span><span class="hl-1"> } </span><span class="hl-3">from</span><span class="hl-1"> </span><span class="hl-2">&#39;vite&#39;</span><span class="hl-1">;</span><br/><span class="hl-3">import</span><span class="hl-1"> </span><span class="hl-4">vue</span><span class="hl-1"> </span><span class="hl-3">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@vitejs/plugin-vue&#39;</span><span class="hl-1">;</span><br/><span class="hl-3">import</span><span class="hl-1"> </span><span class="hl-4">wasm</span><span class="hl-1"> </span><span class="hl-3">from</span><span class="hl-1"> </span><span class="hl-2">&#39;vite-plugin-wasm&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-3">export</span><span class="hl-1"> </span><span class="hl-3">default</span><span class="hl-1"> </span><span class="hl-0">defineConfig</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-4">plugins:</span><span class="hl-1"> [</span><span class="hl-0">wasm</span><span class="hl-1">(), </span><span class="hl-0">vue</span><span class="hl-1">()],</span><br/><span class="hl-1">  </span><span class="hl-4">optimizeDeps:</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-4">exclude:</span><span class="hl-1"> [</span><span class="hl-2">&#39;@osynicite/osynic-osudb&#39;</span><span class="hl-1">],</span><br/><span class="hl-1">  },</span><br/><span class="hl-1">});</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="从源码构建" class="tsd-anchor-link">从源码构建<a href="#从源码构建" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="bash"><span class="hl-0">rustup</span><span class="hl-1"> </span><span class="hl-2">target</span><span class="hl-1"> </span><span class="hl-2">add</span><span class="hl-1"> </span><span class="hl-2">wasm32-unknown-unknown</span><br/><span class="hl-0">cargo</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-2">wasm-pack</span><span class="hl-1">   </span><span class="hl-8"># 如果尚未安装</span><br/><br/><span class="hl-0">cd</span><span class="hl-1"> </span><span class="hl-2">wasm</span><br/><span class="hl-0">wasm-pack</span><span class="hl-1"> </span><span class="hl-2">build</span><span class="hl-1"> </span><span class="hl-5">--release</span><span class="hl-1"> </span><span class="hl-5">--target</span><span class="hl-1"> </span><span class="hl-2">bundler</span><span class="hl-1"> </span><span class="hl-5">--out-dir</span><span class="hl-1"> </span><span class="hl-2">pkg</span><span class="hl-1"> </span><span class="hl-5">--scope</span><span class="hl-1"> </span><span class="hl-2">osynicite</span>
+</code><button type="button">Copy</button></pre>
+
+<ul>
+<li>生成的 <code>wasm/pkg/</code> 是构建产物，不应手工编辑或提交。</li>
+<li>在仓库根目录做快速编译校验：</li>
+</ul>
+<pre><code class="bash"><span class="hl-0">cargo</span><span class="hl-1"> </span><span class="hl-2">check</span><span class="hl-1"> </span><span class="hl-5">--manifest-path</span><span class="hl-1"> </span><span class="hl-2">wasm/Cargo.toml</span><span class="hl-1"> </span><span class="hl-5">--locked</span><span class="hl-1"> </span><span class="hl-5">--target</span><span class="hl-1"> </span><span class="hl-2">wasm32-unknown-unknown</span>
+</code><button type="button">Copy</button></pre>
+
+<ul>
+<li>示例工程位于 <code>wasm/examples/</code>；先构建 <code>wasm/pkg/</code>，再在其目录安装依赖并运行 <code>npm run dev</code>。</li>
+</ul>
+<h2 id="已知边界" class="tsd-anchor-link">已知边界<a href="#已知边界" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li>绑定目前固定为只读解析；写入请使用 Rust API。</li>
+<li>大文件解析会占用与文件大小相关的内存。对不可信文件，建议在 Web Worker 中运行，
+并自行限制上传大小与超时；本库不提供流式 API。</li>
+<li>解析器以 <code>osu!.db</code> 的公开布局为依据，并非所有 osu! 客户端版本都经过验证。</li>
+</ul>
+<h2 id="许可" class="tsd-anchor-link">许可<a href="#许可" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>本项目以 <a href="https://github.com/Osynicite/osynic_osudb/blob/HEAD/LICENSE">MIT License</a> 开源；上游 <code>osu-db</code> 的 Unlicense 见
+<a href="https://github.com/Osynicite/osynic_osudb/blob/HEAD/licenses/LICENSE-osu-db">licenses/LICENSE-osu-db</a>。</p>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#osynic-osudb-for-webassembly"><span>Osynic <wbr/>Osudb for <wbr/>Web<wbr/>Assembly</span></a>
+<ul>
+<li><a href="#能力"><span>能力</span></a></li>
+<li><a href="#安装"><span>安装</span></a></li>
+<li><a href="#使用"><span>使用</span></a></li>
+<li>
+<ul>
+<li><a href="#数据与类型约定"><span>数据与类型约定</span></a></li></ul></li>
+<li><a href="#vite-配置参考"><span>Vite 配置参考</span></a></li>
+<li><a href="#从源码构建"><span>从源码构建</span></a></li>
+<li><a href="#已知边界"><span>已知边界</span></a></li>
+<li><a href="#许可"><span>许可</span></a></li></ul></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="modules.html">@osynicite/osynic-osudb</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>
