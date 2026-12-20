@@ -19,6 +19,10 @@ updates:
     directory: /typedoc
     schedule:
       interval: daily
+    cooldown:
+      default-days: 3
+      exclude:
+        - '@osynicite/*'
     open-pull-requests-limit: 5
     groups:
       typedoc-api-docs:

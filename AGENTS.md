@@ -12,7 +12,7 @@
 - `typedoc/package.json`、`typedoc/package-lock.json`：TypeDoc 外部包的精确版本与完整性锁定，由 Dependabot 每日检查更新；`typedoc-config.json` 只声明包名、入口与部署路径。
 - `scripts/verify-content.mjs`、`scripts/verify-site.mjs`、`scripts/lib/*.mjs`：内容、链接、锚点、YAML、元数据校验，以及对应合成单测。
 - `tests/`：Node 内置测试；`e2e/` 与 `playwright.config.mjs`：真实 Chromium 冒烟。
-- `.github/workflows/ci.yml`：PR 与 `main` 的统一 CI/Pages 流水线；`.github/dependabot.yml`：根依赖周检、`/typedoc` 每日检查、Actions 周检。
+- `.github/workflows/ci.yml`：PR 与 `main` 的统一 CI/Pages 流水线；`.github/dependabot.yml`：根依赖周检、`/typedoc` 每日检查（`@osynicite/*` 跳过默认冷却）、Actions 周检。
 - `dist/`、`site/`、各书 `book/`、`playwright-report/`、`test-results/`、`node_modules/`：生成物或依赖目录，均在 `.gitignore` 中。
 
 ## 必须遵守的不变量
